@@ -14,9 +14,9 @@ const projects = [
       className: 'slotokong',
     },
     tiles: [
-      'assets/slotokong-gallery-lobby.png',
-      'assets/slotokong-gallery-jackpot.png',
-      'assets/slotokong-gallery-game.png',
+      'assets/slotokong-gallery-lobby.png?v=original',
+      'assets/slotokong-gallery-jackpot.png?v=original',
+      'assets/slotokong-gallery-game.png?v=original',
     ],
     buttons: [
       { label: 'View Case Study', labelRu: 'Смотреть кейс', url: '#slotokong-preview', primary: true },
