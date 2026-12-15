@@ -224,7 +224,7 @@ nav a:hover { color: var(--purple); }
 .section-heading h2 .heading-prefix { color: inherit; }
 .section-heading p { max-width: 1000px; margin: auto; color: var(--muted); font-size: clamp(14px, 1.25vw, 18px); line-height: 1.65; }
 .work .section-heading p,
-.stack .section-heading p { font-family: var(--ui); line-height: 1.6667; }
+.stack .section-heading p { color: #AD93BE; font-family: var(--ui); line-height: 1.6667; }
 .work .section-heading p { max-width: 582px; }
 .stack .section-heading p { max-width: 796px; }
 .projects { display: grid; gap: 32px; margin-top: 52px; }
