@@ -89,7 +89,7 @@ nav a:hover { color: var(--purple); }
 .hero p { max-width: 451px; margin-inline: auto; font: 400 clamp(16px, 1.4vw, 19px)/1.5 var(--ui); }
 .actions { justify-content: center; flex-wrap: wrap; gap: 12px; }
 .hero .actions { margin-top: 32px; }
-.hero .actions .button { width: 162px; height: 46px; padding-inline: 18px; }
+.hero .actions .button { width: 184px; height: 46px; padding-inline: 14px; white-space: nowrap; }
 .hero .button-icon-download { color: #c286ff; }
 .button {
   display: inline-flex;
