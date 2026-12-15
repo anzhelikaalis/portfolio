@@ -88,7 +88,7 @@ nav a:hover { color: var(--purple); }
 .actions { justify-content: center; flex-wrap: wrap; gap: 12px; }
 .hero .actions { margin-top: 32px; }
 .hero .actions .button { width: 162px; height: 46px; padding-inline: 18px; gap: 14px; white-space: nowrap; }
-.hero .button-icon-download { background-color: #c286ff; }
+.hero .button-icon-download { color: #c286ff; }
 .button {
   display: inline-flex;
   min-height: 46px;
@@ -121,9 +121,9 @@ nav a:hover { color: var(--purple); }
 .button-primary:where(:not([aria-disabled="true"], :disabled)):active { background: var(--primary-fill); border-color: #a631ff; opacity: .75; }
 .button:is([aria-disabled="true"], :disabled) { opacity: .42; cursor: default; }
 .button-icon { display: block; flex-shrink: 0; background-color: currentColor; mask-position: center; mask-repeat: no-repeat; mask-size: contain; }
-.button-icon-download { width: 18px; height: 18px; mask-image: url("assets/Component28.svg"); }
+.button-icon-download { display: block; flex: 0 0 18px; }
 .button-icon-arrow { width: 12px; height: 12px; mask-image: url("assets/Variant6.svg"); }
-.button:is(:hover, :focus-visible, :active) .button-icon-download { background-color: currentColor; }
+.button:is(:hover, :focus-visible, :active) .button-icon-download { color: inherit; }
 .flower, .badge { position: absolute; pointer-events: none; }
 .flower {
   width: min(var(--flower-width), var(--flower-max-width));
