@@ -129,36 +129,11 @@ nav a:hover { color: var(--purple); }
   width: clamp(260px, 38.94%, 560.705px);
   max-width: 560.705px;
   max-height: 700.412px;
-  aspect-ratio: 560.705 / 700.412;
+  aspect-ratio: 560 / 700;
   left: calc(50% + min(7.59%, 109.25px));
   top: clamp(-83px, -5.76vw, -55px);
-  container-type: inline-size;
 }
-.lanyard-frame {
-  position: absolute;
-  width: 85.55%;
-  height: 91.72%;
-  max-width: 479.681px;
-  max-height: 642.429px;
-  left: 7.225%;
-  top: 4.14%;
-  overflow: hidden;
-  transform: rotate(7.63deg);
-}
-.lanyard { position: absolute; width: 100%; height: 112%; left: -.07%; top: -12.61%; object-fit: fill; }
-.badge-photo {
-  position: absolute;
-  top: 51.5%; left: 31.3%; width: 32%; height: 23.2%;
-  max-width: 179.339px;
-  max-height: 162.614px;
-  overflow: hidden;
-  transform: rotate(8deg);
-  border: 1px solid #393737;
-  border-radius: 6%;
-  background: linear-gradient(#271432, #6f33be);
-}
-.badge-photo img { max-width: none; width: 101.47%; height: 110.29%; object-fit: fill; transform: translate(1.39%, -4.51%); }
-.badge > span { position: absolute; top: 76%; left: 33%; transform: rotate(8deg); font: 600 4.17cqw/1.18 var(--heading); text-align: center; text-transform: uppercase; }
+.badge img { display: block; width: 100%; height: auto; }
 .brands { padding: 57px 0 54px; overflow: hidden; border-bottom: 1px solid #353138; text-align: center; }
 .brands h2 { margin-bottom: 17px; color: var(--muted); font: 400 12px var(--heading); letter-spacing: .22em; text-transform: uppercase; }
 .brands ul {

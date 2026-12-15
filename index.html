@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@300;400;500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=project-gallery">
+  <link rel="stylesheet" href="./styles.css?v=animated-badge">
   <script defer src="projects.js?v=project-gallery"></script>
   <script defer src="render-projects.js?v=language"></script>
   <script defer src="language.js"></script>
@@ -40,11 +40,10 @@
           <a class="button" data-resume href="assets/resume-en.pdf" download><span data-ru="Скачать резюме">Download CV</span> <img src="assets/Component27.svg" alt=""></a>
         </div>
       </div>
-      <div class="badge" aria-hidden="true">
-        <div class="lanyard-frame"><img class="lanyard" src="assets/MagnificCleanEditableByOverlayPortraitIdBadgeRgI836Fxtc1.png" alt=""></div>
-        <div class="badge-photo"><img src="assets/Rectangle1.png" alt=""></div>
-        <span>Anzhelika<br>Melnikava</span>
-      </div>
+      <picture class="badge" aria-hidden="true">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/badge-still.png">
+        <img src="assets/badge-entrance.png" width="560" height="700" alt="" decoding="async">
+      </picture>
     </section>
 
     <section class="brands" aria-labelledby="brands-title">
