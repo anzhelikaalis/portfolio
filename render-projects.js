@@ -1,5 +1,6 @@
 const projectList = document.querySelector('#project-list');
 const projectTemplate = document.querySelector('#project-card');
+const projectArrow = document.querySelector('#project-link-arrow').content.firstElementChild;
 
 function projectImage(src, alt = '') {
   const img = document.createElement('img');
@@ -74,12 +75,7 @@ for (const project of projects) {
     } else {
       action.setAttribute('aria-disabled', 'true');
     }
-    if (button.arrow) {
-      const arrow = document.createElement('span');
-      arrow.className = 'button-icon button-icon-arrow';
-      arrow.setAttribute('aria-hidden', 'true');
-      action.append(arrow);
-    }
+    if (button.arrow) action.append(projectArrow.cloneNode(true));
     actions.append(action);
   }
 

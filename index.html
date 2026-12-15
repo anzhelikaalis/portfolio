@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@300;400;500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=download-icon">
+  <link rel="stylesheet" href="./styles.css?v=button-icons">
   <script defer src="projects.js?v=project-links"></script>
-  <script defer src="render-projects.js?v=secondary-hover"></script>
+  <script defer src="render-projects.js?v=button-icons"></script>
   <script defer src="language.js?v=prepositions"></script>
   <script defer src="menu.js"></script>
 </head>
@@ -70,6 +70,9 @@
         <p data-ru="Избранные проекты, в которых я решала сложные задачи продуктового дизайна и добивалась измеримых результатов.">Selected product design projects showcasing strategic thinking,<br> complex product design, and measurable business impact.</p>
       </header>
       <div class="container projects" id="project-list"></div>
+      <template id="project-link-arrow">
+        <svg class="button-icon-arrow" width="12" height="12" viewBox="0 0 8.69 8.69" aria-hidden="true"><path d="M0.668462 0V1.33692H6.41054L0 7.74747L0.94253 8.69L7.35307 2.27945V8.02153H8.69V0H0.668462Z" fill="currentColor"/></svg>
+      </template>
       <template id="project-card">
         <article class="project">
           <div class="project-content">

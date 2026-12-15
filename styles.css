@@ -120,9 +120,8 @@ nav a:hover { color: var(--purple); }
 .button:where(:not([aria-disabled="true"], :disabled)):active { background: rgb(255 255 255 / 20%); border-color: #c46dff; }
 .button-primary:where(:not([aria-disabled="true"], :disabled)):active { background: var(--primary-fill); border-color: #a631ff; opacity: .75; }
 .button:is([aria-disabled="true"], :disabled) { opacity: .42; cursor: default; }
-.button-icon { display: block; flex-shrink: 0; background-color: currentColor; mask-position: center; mask-repeat: no-repeat; mask-size: contain; }
 .button-icon-download { display: block; flex: 0 0 18px; }
-.button-icon-arrow { width: 12px; height: 12px; mask-image: url("assets/Variant6.svg"); }
+.button-icon-arrow { display: block; flex: 0 0 12px; }
 .button:is(:hover, :focus-visible, :active) .button-icon-download { color: inherit; }
 .flower, .badge { position: absolute; pointer-events: none; }
 .flower {
