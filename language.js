@@ -1,8 +1,23 @@
+const prepositions = {
+  en: /(?<![\p{L}\p{N}'’-])(?:about|above|across|after|against|along|among|around|as|at|before|behind|below|beneath|beside|between|beyond|by|despite|during|for|from|in|inside|into|like|near|of|off|on|onto|out|outside|over|past|per|since|through|throughout|till|to|toward|towards|under|until|upon|via|with|within|without)[ \t\r\n]+(?=[\p{L}\p{N}«“"‘])/giu,
+  ru: /(?<![\p{L}\p{N}'’-])(?:без|безо|благодаря|близ|в|вблизи|ввиду|вдоль|вместо|вне|внутри|во|возле|вокруг|вопреки|вслед|для|до|за|из|из-за|из-под|изо|к|ко|кроме|меж|между|мимо|на|над|надо|навстречу|наперекор|напротив|насчёт|невзирая|несмотря|о|об|обо|около|от|ото|перед|передо|по|под|подо|позади|помимо|после|посреди|при|про|против|ради|с|сверх|сквозь|со|согласно|среди|у|через)[ \t\r\n]+(?=[\p{L}\p{N}«“"‘])/giu,
+};
+
+function bindPrepositions(text, language) {
+  return text.replace(prepositions[language], match => match.trimEnd() + '\u00a0');
+}
+
+const englishWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (englishWalker.nextNode()) {
+  const text = englishWalker.currentNode;
+  text.data = bindPrepositions(text.data, 'en');
+}
+
 const languageButtons = document.querySelectorAll('[data-language]');
 const translatedText = [...document.querySelectorAll('[data-ru]')].map(element => ({
   element,
   english: [...element.childNodes],
-  russian: document.createTextNode(element.dataset.ru),
+  russian: document.createTextNode(bindPrepositions(element.dataset.ru, 'ru')),
 }));
 const translatedLabels = [...document.querySelectorAll('[data-ru-label]')].map(element => ({
   element,
