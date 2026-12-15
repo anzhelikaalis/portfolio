@@ -79,7 +79,6 @@ nav a:hover { color: var(--purple); }
   bottom: -0.022em;
   width: 4.3165em;
   height: 0.335em;
-  background: #c286ff24;
   transform: translateX(-50%) rotate(.73deg) skewX(-1.08deg);
   pointer-events: none;
 }
@@ -103,6 +102,7 @@ nav a:hover { color: var(--purple); }
 }
 a.button:hover { background-color: #ffffff2e; }
 .button-primary { background: linear-gradient(to bottom, #c46dff, #9100ff); border-color: #a631ff; }
+.button-cv { background: rgb(255 255 255 / 14%); }
 a.button-primary:hover { filter: brightness(1.15); }
 .flower, .badge { position: absolute; pointer-events: none; }
 .flower {
@@ -186,7 +186,8 @@ a.button-primary:hover { filter: brightness(1.15); }
 .work .section-heading,
 .stack .section-heading { isolation: isolate; }
 .work .section-heading::before,
-.stack .section-heading::before {
+.stack .section-heading::before,
+.contact h2::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -197,6 +198,12 @@ a.button-primary:hover { filter: brightness(1.15); }
   background: url("assets/Ellipse5.svg") center / 100% 100% no-repeat;
   transform: translate(-50%, -50%) rotate(90deg);
   pointer-events: none;
+}
+.work .section-heading::before {
+  top: calc(100% - 56px);
+  left: calc(50% - clamp(0px, 1.95vw, 28px));
+  width: 139px;
+  height: min(1188px, 100vw);
 }
 .section-heading h2 {
   margin: 12px 0 21px;
@@ -275,10 +282,13 @@ a.button-primary:hover { filter: brightness(1.15); }
 .tools img { max-width: 100%; max-height: 60px; }
 .tool-layer img { grid-area: 1 / 1; }
 .rive { mask: url("assets/Rive.svg") center no-repeat; }
-.contact { padding: 100px 24px; text-align: center; }
-.contact h2 { margin-bottom: 48px; color: #d8cedd; text-transform: uppercase; font: 900 clamp(34px, 3.34vw, 48px)/.99 var(--heading); }
-.contact h2 span { display: inline-block; margin-top: 10px; font-weight: 600; position: relative; }
-.contact h2 span::after { content: ""; position: absolute; inset: 62% -2px -8px; background: #c286ff24; transform: rotate(-1.1deg); }
+.contact { padding: 100px 24px; text-align: center; overflow: hidden; }
+.contact h2 { position: relative; isolation: isolate; margin-bottom: 48px; color: #d8cedd; text-transform: uppercase; font: 900 clamp(34px, 3.34vw, 48px)/.99 var(--heading); }
+.contact h2::before { width: 147px; height: min(1188px, 100vw); }
+.contact-highlight { display: inline-block; margin-top: 10px; font-weight: 600; position: relative; isolation: isolate; }
+.contact-highlight::before { content: ""; position: absolute; z-index: -1; inset: 62% -2px -8px; transform: rotate(-1.1deg); }
+.hero-highlight::before,
+.contact-highlight::before { border-radius: 10px; background: rgb(194 134 255 / 14%); }
 .site-footer { text-align: center; border-top: 1px solid #ffffff0f; padding: 24px; color: #9ca3af; font: 400 14px var(--ui); }
 
 @media (max-width: 950px) {
