@@ -5,13 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
   <title>Anzhelika Melnikava | Product Designer</title>
+  <script>
+    const languageStorageKey = 'portfolio-language';
+    const initialLanguage = (() => {
+      try {
+        const saved = localStorage.getItem(languageStorageKey);
+        if (saved === 'en' || saved === 'ru') return saved;
+      } catch {
+        // Use the browser language when storage is unavailable.
+      }
+      return /^ru(?:-|$)/i.test(navigator.language) ? 'ru' : 'en';
+    })();
+
+    document.documentElement.lang = initialLanguage;
+    document.documentElement.setAttribute('data-language-pending', '');
+    document.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.removeAttribute('data-language-pending');
+    }, { once: true });
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@300;400;500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=brand-ticker-continuous">
+  <link rel="stylesheet" href="./styles.css?v=language-startup">
   <script defer src="projects.js?v=project-links"></script>
   <script defer src="render-projects.js?v=button-icons"></script>
-  <script defer src="language.js?v=prepositions"></script>
+  <script defer src="language.js?v=startup"></script>
   <script defer src="menu.js"></script>
   <script defer src="technology-tabs.js"></script>
   <script defer src="brand-ticker.js?v=continuous"></script>

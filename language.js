@@ -24,17 +24,6 @@ const translatedLabels = [...document.querySelectorAll('[data-ru-label]')].map(e
   english: element.getAttribute('aria-label'),
   russian: element.dataset.ruLabel,
 }));
-const languageStorageKey = 'portfolio-language';
-
-function initialLanguage() {
-  try {
-    const saved = localStorage.getItem(languageStorageKey);
-    if (saved === 'en' || saved === 'ru') return saved;
-  } catch {
-    // The browser may disable storage, especially in local previews.
-  }
-  return /^ru(?:-|$)/i.test(navigator.language) ? 'ru' : 'en';
-}
 
 function setLanguage(language) {
   const russian = language === 'ru';
@@ -63,7 +52,7 @@ function setLanguage(language) {
   }
 }
 
-setLanguage(initialLanguage());
+setLanguage(initialLanguage);
 for (const button of languageButtons) {
   button.addEventListener('click', () => {
     const { language } = button.dataset;
