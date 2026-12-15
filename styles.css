@@ -100,7 +100,7 @@ nav a:hover { color: var(--purple); }
   padding: 8px 22px;
   border: 1px solid rgb(209 213 219 / 10%);
   border-radius: 100px;
-  background: rgb(255 255 255 / 14%);
+  background: var(--button-fill, rgb(255 255 255 / 14%));
   color: white;
   font: 600 14px var(--ui);
 }
@@ -291,20 +291,12 @@ nav a:hover { color: var(--purple); }
 .contact-highlight::before { border-radius: 10px; background: rgb(194 134 255 / 14%); }
 .contact .actions { gap: 16px; }
 .contact .button {
+  --button-fill: rgb(255 255 255 / 10%);
   height: 46px;
   padding-inline: 24px;
   gap: 10px;
-  background: rgb(255 255 255 / 10%);
-  font: 600 14px/20px var(--ui);
+  font: 600 16px/20px var(--ui);
 }
-.contact .button[aria-disabled="true"] { opacity: 1; }
-.contact .contact-button-uppercase {
-  font-size: 13.143px;
-  font-weight: 700;
-  letter-spacing: 1.6429px;
-  text-transform: uppercase;
-}
-.contact-button-uppercase img { width: 16px; height: 16px; object-fit: scale-down; }
 .site-footer { text-align: center; border-top: 1px solid #ffffff0f; padding: 24px; color: #9ca3af; font: 300 14px/20px var(--ui); }
 .copyright-symbol { font-size: 16px; }
 
