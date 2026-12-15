@@ -72,6 +72,10 @@ for (const project of projects) {
     action.append(label);
     if (button.url) {
       action.href = button.url;
+      if (action.origin !== window.location.origin && ['http:', 'https:'].includes(action.protocol)) {
+        action.target = '_blank';
+        action.rel = 'noopener';
+      }
     } else {
       action.setAttribute('aria-disabled', 'true');
     }
