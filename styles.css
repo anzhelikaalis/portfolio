@@ -94,16 +94,27 @@ nav a:hover { color: var(--purple); }
   justify-content: center;
   gap: 9px;
   padding: 8px 22px;
-  border: 1px solid #d1d5db1a;
+  border: 1px solid rgb(209 213 219 / 10%);
   border-radius: 100px;
-  background: #ffffff1a;
+  background: rgb(255 255 255 / 14%);
   color: white;
   font: 600 14px var(--ui);
 }
-a.button:hover { background-color: #ffffff2e; }
-.button-primary { background: linear-gradient(to bottom, #c46dff, #9100ff); border-color: #a631ff; }
-.button-cv { background: rgb(255 255 255 / 14%); }
-a.button-primary:hover { filter: brightness(1.15); }
+.button-primary {
+  --primary-fill: linear-gradient(to bottom, #c46dff, #9100ff);
+  --primary-highlight: linear-gradient(to bottom, #c46dff, #bc5aff);
+  background: var(--primary-fill);
+  border-color: #a631ff;
+}
+.button:focus-visible { border-color: #c46dff; outline: 2px solid #c690fd; outline-offset: 3px; }
+.button-primary:focus-visible { background: var(--primary-highlight); border-color: #b452ff; }
+@media (hover: hover) {
+  .button:where(:not([aria-disabled="true"], :disabled)):hover { border-color: #c46dff; }
+  .button-primary:where(:not([aria-disabled="true"], :disabled)):hover { background: var(--primary-highlight); border-color: #b452ff; }
+}
+.button:where(:not([aria-disabled="true"], :disabled)):active { background: rgb(255 255 255 / 20%); border-color: #c46dff; }
+.button-primary:where(:not([aria-disabled="true"], :disabled)):active { background: var(--primary-fill); border-color: #a631ff; opacity: .75; }
+.button:is([aria-disabled="true"], :disabled) { opacity: .42; cursor: default; }
 .flower, .badge { position: absolute; pointer-events: none; }
 .flower {
   width: min(var(--flower-width), var(--flower-max-width));
