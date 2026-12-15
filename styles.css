@@ -94,6 +94,7 @@ nav a:hover { color: var(--purple); }
 .hero .actions .button { width: 184px; height: 46px; padding-inline: 14px; white-space: nowrap; }
 .hero .button-icon-download { color: #c286ff; }
 .button {
+  --primary-fill: linear-gradient(to bottom, #c46dff, #9100ff);
   display: inline-flex;
   min-height: 46px;
   align-items: center;
@@ -107,7 +108,6 @@ nav a:hover { color: var(--purple); }
   font: 600 14px var(--ui);
 }
 .button-primary {
-  --primary-fill: linear-gradient(to bottom, #c46dff, #9100ff);
   --primary-highlight: linear-gradient(to bottom, #c46dff, #bc5aff);
   background: var(--primary-fill);
   border-color: #a631ff;
@@ -296,10 +296,14 @@ nav a:hover { color: var(--purple); }
   white-space: nowrap;
 }
 .categories .button:disabled { cursor: default; }
+.categories .button:is(:focus-visible, :active) { color: #fff; }
+.categories .button-primary { background: var(--primary-fill); }
+.categories .button:where(:not(:disabled)):active { background: var(--primary-fill); opacity: 1; }
 .category-icon { display: block; flex: 0 0 20px; }
 @media (hover: hover) {
-  .categories .button:where(:not(.button-primary, :disabled)):hover .category-icon {
-    filter: brightness(0) saturate(100%) invert(70%) sepia(79%) saturate(580%) hue-rotate(210deg);
+  .categories .button:where(:not(:disabled)):hover {
+    color: #fff;
+    border-color: #c46dff;
   }
 }
 .tools-panel:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; border-radius: 16px; }
