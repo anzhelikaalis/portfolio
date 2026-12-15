@@ -19,8 +19,16 @@
 
     document.documentElement.lang = initialLanguage;
     document.documentElement.setAttribute('data-language-pending', '');
-    document.addEventListener('DOMContentLoaded', () => {
-      document.documentElement.removeAttribute('data-language-pending');
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        if (initialLanguage === 'ru') {
+          // Lay out the translated page so the browser requests the Cyrillic font subsets.
+          document.body.getBoundingClientRect();
+          await document.fonts?.ready;
+        }
+      } finally {
+        document.documentElement.removeAttribute('data-language-pending');
+      }
     }, { once: true });
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
