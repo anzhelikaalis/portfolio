@@ -8,11 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@300;400;500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=contact-links">
+  <link rel="stylesheet" href="./styles.css?v=technology-tabs">
   <script defer src="projects.js?v=project-links"></script>
   <script defer src="render-projects.js?v=button-icons"></script>
   <script defer src="language.js?v=prepositions"></script>
   <script defer src="menu.js"></script>
+  <script defer src="technology-tabs.js"></script>
 </head>
 <body id="home">
   <header class="site-header">
@@ -93,29 +94,62 @@
         <h2 id="stack-title"><span class="heading-prefix" data-ru="Мои">My Technology</span> <span data-ru="инструменты">Stack</span></h2>
         <p data-ru="Использую современные инструменты для проектирования, прототипирования и разработки надёжных продуктов.">Utilizing cutting-edge technologies and tools to ensure the efficiency, reliability, and scalability<br> of your projects, including modern prototyping tools, frameworks, and platforms.</p>
       </header>
-      <div class="container">
-        <ul class="categories" aria-label="Tool categories" data-ru-label="Категории инструментов">
-          <li class="active"><img src="assets/Variant19.svg" alt=""> <span data-ru="Дизайн">Design Tools</span></li>
-          <li><img src="assets/Variant20.svg" alt=""> <span data-ru="ИИ">AI</span></li>
-          <li><img src="assets/Variant21.svg" alt=""> <span data-ru="Аналитика">Analytics Tools</span></li>
-          <li><img src="assets/Variant21.svg" alt=""> <span data-ru="Аналитика">Analytics Tools</span></li>
-          <li><img src="assets/Variant22.svg" alt=""> <span data-ru="Управление проектами">Project Management</span></li>
-        </ul>
-        <ul class="tools" aria-label="Design and development tools" data-ru-label="Инструменты дизайна и разработки">
-          <li><span><img src="assets/Figma.svg" alt=""></span>Figma</li>
-          <li><span><img src="assets/Logo.svg" alt=""></span>Framer</li>
-          <li><span><img src="assets/Group1.svg" alt=""></span>Axure</li>
-          <li><span><img src="assets/SketchSymbol.svg" alt=""></span>Sketch</li>
-          <li><span><img class="rive" src="assets/Rive1.svg" alt=""></span>Rive</li>
-          <li><span><img src="assets/Group39537.svg" alt=""></span>ProtoPie</li>
-          <li><span class="tool-layer"><img src="assets/Vector1.svg" alt=""><img src="assets/Vlpb.svg" alt=""></span>InDesign</li>
-          <li><span><img src="assets/AdobeIllustratorCcIcon.svg" alt=""></span>Illustrator</li>
-          <li><span class="tool-layer"><img src="assets/OutlineNoShadow.svg" alt=""><img src="assets/Ps.svg" alt=""></span>Photoshop</li>
-          <li><span class="tool-layer"><img src="assets/Vlpd.svg" alt=""><img src="assets/Vlpf.svg" alt=""></span>After Effects</li>
-          <li><span><img src="assets/Logo1.svg" alt=""></span>Jitter</li>
-          <li><span><img src="assets/Group2.svg" alt=""></span>Webflow</li>
-          <li><span><img src="assets/Group39536.svg" alt=""></span>Miro</li>
-        </ul>
+      <div class="container stack-content">
+        <div class="categories" role="tablist" aria-label="Tool categories" data-ru-label="Категории инструментов">
+          <button type="button" class="button button-primary" role="tab" id="tools-tab-design" aria-selected="true" aria-controls="tools-panel-design"><img src="assets/Variant19.svg" alt=""><span data-ru="Дизайн">Design Tools</span></button>
+          <button type="button" class="button" role="tab" id="tools-tab-ai" aria-selected="false" aria-controls="tools-panel-ai" tabindex="-1"><img src="assets/Variant20.svg" alt=""><span data-ru="ИИ">AI</span></button>
+          <button type="button" class="button" role="tab" id="tools-tab-analytics" aria-selected="false" aria-controls="tools-panel-analytics" tabindex="-1"><img src="assets/Variant21.svg" alt=""><span data-ru="Аналитика">Analytics Tools</span></button>
+          <button type="button" class="button" role="tab" id="tools-tab-management" aria-selected="false" aria-controls="tools-panel-management" tabindex="-1"><img src="assets/Variant22.svg" alt=""><span data-ru="Управление проектами">Project Management</span></button>
+        </div>
+        <div class="tools-panel" id="tools-panel-design" role="tabpanel" aria-labelledby="tools-tab-design" tabindex="0">
+          <ul class="tools">
+            <li><span><img src="assets/Figma.svg" alt=""></span><span class="tool-name">Figma</span></li>
+            <li><span><img src="assets/Logo.svg" alt=""></span><span class="tool-name">Framer</span></li>
+            <li><span><img src="assets/Group1.svg" alt=""></span><span class="tool-name">Axure</span></li>
+            <li><span><img src="assets/SketchSymbol.svg" alt=""></span><span class="tool-name">Sketch</span></li>
+            <li><span><img class="rive" src="assets/Rive1.svg" alt=""></span><span class="tool-name">Rive</span></li>
+            <li><span><img src="assets/Group39537.svg" alt=""></span><span class="tool-name">ProtoPie</span></li>
+            <li><span class="tool-layer"><img src="assets/Vector1.svg" alt=""><img src="assets/Vlpb.svg" alt=""></span><span class="tool-name">InDesign</span></li>
+            <li><span><img src="assets/AdobeIllustratorCcIcon.svg" alt=""></span><span class="tool-name">Illustrator</span></li>
+            <li><span class="tool-layer"><img src="assets/OutlineNoShadow.svg" alt=""><img src="assets/Ps.svg" alt=""></span><span class="tool-name">Photoshop</span></li>
+            <li><span class="tool-layer"><img src="assets/Vlpd.svg" alt=""><img src="assets/Vlpf.svg" alt=""></span><span class="tool-name">After Effects</span></li>
+            <li><span><img src="assets/Logo1.svg" alt=""></span><span class="tool-name">Jitter</span></li>
+            <li><span><img src="assets/technology/storybook.png" alt=""></span><span class="tool-name">Storybook</span></li>
+            <li><span><img src="assets/Group2.svg" alt=""></span><span class="tool-name">Webflow</span></li>
+            <li><span><img src="assets/Group39536.svg" alt=""></span><span class="tool-name">Miro</span></li>
+          </ul>
+        </div>
+        <div class="tools-panel" id="tools-panel-ai" role="tabpanel" aria-labelledby="tools-tab-ai" tabindex="0" hidden>
+          <ul class="tools">
+            <li><span><img src="assets/technology/chatgpt.png" alt=""></span><span class="tool-name">ChatGPT</span></li>
+            <li><span><img src="assets/technology/claude.png" alt=""></span><span class="tool-name">Claude</span></li>
+            <li><span><img src="assets/technology/gemini.png" alt=""></span><span class="tool-name">Gemini</span></li>
+            <li><span><img src="assets/technology/cursor.png" alt=""></span><span class="tool-name">Cursor</span></li>
+            <li><span><img src="assets/technology/midjourney.png" alt=""></span><span class="tool-name">Midjourney</span></li>
+            <li><span><img src="assets/technology/magnific.png" alt=""></span><span class="tool-name">Magnific</span></li>
+            <li><span><img src="assets/technology/krea.png" alt=""></span><span class="tool-name">Krea</span></li>
+          </ul>
+        </div>
+        <div class="tools-panel" id="tools-panel-analytics" role="tabpanel" aria-labelledby="tools-tab-analytics" tabindex="0" hidden>
+          <ul class="tools">
+            <li><span><img src="assets/technology/google-analytics.png" alt=""></span><span class="tool-name">Google Analytics</span></li>
+            <li><span><img src="assets/technology/yandex-metrica.png" alt=""></span><span class="tool-name">Yandex Metrica</span></li>
+            <li><span><img src="assets/technology/mixpanel.png" alt=""></span><span class="tool-name">Mixpanel</span></li>
+            <li><span><img src="assets/technology/hotjar.png" alt=""></span><span class="tool-name">Hotjar</span></li>
+            <li><span><img src="assets/technology/amplitude.png" alt=""></span><span class="tool-name">Amplitude</span></li>
+            <li><span><img src="assets/technology/microsoft-clarity.png" alt=""></span><span class="tool-name">Microsoft Clarity</span></li>
+          </ul>
+        </div>
+        <div class="tools-panel" id="tools-panel-management" role="tabpanel" aria-labelledby="tools-tab-management" tabindex="0" hidden>
+          <ul class="tools">
+            <li><span><img src="assets/technology/jira.png" alt=""></span><span class="tool-name">Jira</span></li>
+            <li><span><img src="assets/technology/asana.png" alt=""></span><span class="tool-name">Asana</span></li>
+            <li><span><img src="assets/technology/youtrack.png" alt=""></span><span class="tool-name">YouTrack</span></li>
+            <li><span><img src="assets/technology/notion.png" alt=""></span><span class="tool-name">Notion</span></li>
+            <li><span><img src="assets/technology/slack.png" alt=""></span><span class="tool-name">Slack</span></li>
+            <li><span><img src="assets/technology/confluence.png" alt=""></span><span class="tool-name">Confluence</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
