@@ -4,67 +4,145 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <title>Anzhelika Melnikova | Product Designer</title>
+  <title>Anzhelika Melnikava | Product Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@400;500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <nav aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <header class="site-header" id="home">
+    <div class="header-inner">
+      <a href="#home" aria-label="Home"><img class="logo" src="assets/ChatGpt220261830311.png" alt=""></a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-options">
+        <span class="theme" aria-label="Dark theme"><img src="assets/GraphicPortfolioAssets.svg" alt=""></span>
+        <span class="language" aria-label="English selected"><span>EN</span><span>RU</span></span>
+      </div>
+    </div>
   </header>
 
-  <main id="home">
+  <main>
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glows" aria-hidden="true"></div>
+      <img class="flower flower-left" src="assets/Icon1.png" alt="">
+      <img class="flower flower-upper" src="assets/Icon2.png" alt="">
+      <img class="flower flower-right" src="assets/Icon.png" alt="">
       <div class="hero-content">
-        <h1 id="hero-title">I design<br><span>digital</span><br>products</h1>
-        <p>Product Designer with 5+ years of experience across B2B platforms and B2C products.</p>
+        <span class="eyebrow intro">✦ Hey, I’m Lika</span>
+        <h1 id="hero-title">I design<br><span class="accent">digital</span><br>products</h1>
+        <p>Product Designer with 5+ years of experience across B2B and B2C. I design customer-facing interfaces and back-office tools for partners.</p>
         <div class="actions">
-          <a class="button button-primary" href="#work">View my work</a>
-          <a class="button" href="#contact">Contact me <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" href="#work">View Work</a>
+          <span class="button" aria-disabled="true">Download CV <img src="assets/Component27.svg" alt=""></span>
         </div>
+      </div>
+      <div class="badge" aria-hidden="true">
+        <img class="lanyard" src="assets/MagnificCleanEditableByOverlayPortraitIdBadgeRgI836Fxtc1.png" alt="">
+        <div class="badge-photo"><img src="assets/Rectangle1.png" alt=""></div>
+        <span>Anzhelika<br>Melnikava</span>
       </div>
     </section>
 
-    <section class="about" id="about" aria-label="About me">
-      <p>I’m a Product Designer with 5+ years of experience across B2B platforms and B2C products. I simplify sign-up and payment flows and design back-office tools that help partners manage their projects. <span>I take designs from prototype to launch and use data to improve the experience after release.</span></p>
-    </section>
-
-    <section class="work" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Selected <span>Work</span></h2>
-      <article class="project">
-        <div class="project-content">
-          <h3>Slotokong — Online Casino</h3>
-          <p>Product design for an online casino platform.</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="stack" id="stack" aria-labelledby="stack-title">
-      <h2 id="stack-title">My Technology <span>Stack</span></h2>
-      <ul class="tools" aria-label="Design and development tools">
-        <li>Figma</li>
-        <li>Framer</li>
-        <li>Uizard</li>
-        <li>Sketch</li>
-        <li>Rive</li>
-        <li>ProtoPie</li>
-        <li>InDesign</li>
-        <li>Illustrator</li>
-        <li>Photoshop</li>
-        <li>After Effects</li>
-        <li>Jitter</li>
-        <li>Webflow</li>
-        <li>Miro</li>
+    <section class="brands" aria-labelledby="brands-title">
+      <h2 id="brands-title">Brands I’ve worked with</h2>
+      <ul>
+        <li>buffbets</li><li>oro</li><li>slotokong</li><li>maxbit</li><li>yoho</li><li>luckygem</li>
+        <li>hugewin</li><li>redbetz</li><li>wizardo</li><li>topacio</li><li>vivajack</li>
       </ul>
     </section>
 
-    <footer class="contact" id="contact">
-      <h2>Looking for the<br><span>next challenge</span></h2>
-      <p>Anzhelika Melnikova · Product Designer</p>
-    </footer>
+    <section class="about" id="about" aria-label="About me">
+      <p>I’m a Product Designer with 5+ years of experience <br>across B2B platforms and B2C products.<br>
+        I simplify sign-up and payment flows and design <br>back-office tools that help partners manage their projects.<br>
+        I take designs from prototype to launch and use data <br>to improve the experience after release.</p>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <img class="flower work-flower" src="assets/Icon2.png" alt="">
+      <header class="section-heading">
+        <span class="eyebrow">Portfolio</span>
+        <h2 id="work-title">Selected <span>Work</span></h2>
+        <p>Selected product design projects showcasing strategic thinking,<br> complex product design, and measurable business impact.</p>
+      </header>
+      <div class="container projects">
+        <article class="project">
+          <div class="project-content">
+            <h3>Slotokong — Online Casino</h3>
+            <p class="role">My Role: <span>Product Designer (UX/UI)</span></p>
+            <p>Slotokong is an online casino with a game lobby that brings together game categories and promotions.</p>
+            <p>I designed the Slotokong website from scratch, starting with the site structure and wireframes and taking it through to the final UI.<br>I adapted the brand guidelines to the client’s requirements and applied the updated visual style across the game lobby and promotional sections.</p>
+            <a class="button" href="#slotokong-preview"><img src="assets/Variant6.svg" alt=""> Explore Case</a>
+          </div>
+          <div class="project-media slotokong" id="slotokong-preview">
+            <img src="assets/Image77.png" alt="Slotokong case study artwork with the game lobby and branded visuals" loading="lazy">
+            <span class="year">2025</span>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-content">
+            <h3>Slotokong — Online Casino</h3>
+            <p class="role">My Role: <span>Product Designer (UX/UI)</span></p>
+            <p>Slotokong is an online casino with a game lobby that brings together game categories and promotions.</p>
+            <p>I designed the Slotokong website from scratch, starting with the site structure and wireframes and taking it through to the final UI.<br>I adapted the brand guidelines to the client’s requirements and applied the updated visual style across the game lobby and promotional sections.</p>
+            <span class="button" aria-disabled="true"><img src="assets/Variant6.svg" alt=""> Explore Case</span>
+          </div>
+          <div class="project-media coming">
+            <span class="year">2026</span>
+            <img src="assets/GraphicNdaAndProjectStates.svg" alt="" loading="lazy">
+            <span>Coming soon</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="stack" id="stack" aria-labelledby="stack-title">
+      <img class="flower stack-flower" src="assets/Icon1.png" alt="">
+      <header class="section-heading">
+        <h2 id="stack-title">My Technology <span>Stack</span></h2>
+        <p>Utilizing cutting-edge technologies and tools to ensure the efficiency, reliability, and scalability<br> of your projects, including modern prototyping tools, frameworks, and platforms.</p>
+      </header>
+      <div class="container">
+        <ul class="categories" aria-label="Tool categories">
+          <li class="active"><img src="assets/Variant19.svg" alt=""> Design Tools</li>
+          <li><img src="assets/Variant20.svg" alt=""> AI</li>
+          <li><img src="assets/Variant21.svg" alt=""> Analytics Tools</li>
+          <li><img src="assets/Variant21.svg" alt=""> Analytics Tools</li>
+          <li><img src="assets/Variant22.svg" alt=""> Project Management</li>
+        </ul>
+        <ul class="tools" aria-label="Design and development tools">
+          <li><span><img src="assets/Figma.svg" alt=""></span>Figma</li>
+          <li><span><img src="assets/Logo.svg" alt=""></span>Framer</li>
+          <li><span><img src="assets/Group1.svg" alt=""></span>Axure</li>
+          <li><span><img src="assets/SketchSymbol.svg" alt=""></span>Sketch</li>
+          <li><span><img class="rive" src="assets/Rive1.svg" alt=""></span>Rive</li>
+          <li><span><img src="assets/Group39537.svg" alt=""></span>ProtoPie</li>
+          <li><span class="tool-layer"><img src="assets/Vector1.svg" alt=""><img src="assets/Vlpb.svg" alt=""></span>InDesign</li>
+          <li><span><img src="assets/AdobeIllustratorCcIcon.svg" alt=""></span>Illustrator</li>
+          <li><span class="tool-layer"><img src="assets/OutlineNoShadow.svg" alt=""><img src="assets/Ps.svg" alt=""></span>Photoshop</li>
+          <li><span class="tool-layer"><img src="assets/Vlpd.svg" alt=""><img src="assets/Vlpf.svg" alt=""></span>After Effects</li>
+          <li><span><img src="assets/Logo1.svg" alt=""></span>Jitter</li>
+          <li><span><img src="assets/Group2.svg" alt=""></span>Webflow</li>
+          <li><span><img src="assets/Group39536.svg" alt=""></span>Miro</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Looking for the<br><span class="accent">next challenge</span></h2>
+      <div class="actions">
+        <span class="button" aria-disabled="true">LinkedIn <img src="assets/Variant6.svg" alt=""></span>
+        <span class="button" aria-disabled="true">Email</span>
+        <span class="button" aria-disabled="true">Telegram</span>
+        <span class="button" aria-disabled="true">Download CV <img src="assets/Component28.svg" alt=""></span>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">© 2026 Anzhelika Melnikava</footer>
 </body>
 </html>
