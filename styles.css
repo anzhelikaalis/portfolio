@@ -86,10 +86,10 @@ nav a:hover { color: var(--purple); }
   transform: translateX(-50%) rotate(.73deg) skewX(-1.08deg);
   pointer-events: none;
 }
-.hero p { max-width: 451px; margin-inline: auto; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; }
+.hero p { max-width: 451px; margin-inline: auto; font: 400 clamp(16px, 1.4vw, 19px)/1.5 var(--ui); }
 .actions { justify-content: center; flex-wrap: wrap; gap: 12px; }
 .hero .actions { margin-top: 32px; }
-.hero .actions .button { width: 162px; height: 46px; padding-inline: 18px; gap: 14px; white-space: nowrap; }
+.hero .actions .button { width: 162px; height: 46px; padding-inline: 18px; }
 .hero .button-icon-download { color: #c286ff; }
 .button {
   display: inline-flex;
@@ -200,6 +200,7 @@ nav a:hover { color: var(--purple); }
 .about { display: grid; align-items: center; min-height: 600px; padding: 80px 24px; text-align: center; }
 .about p {
   margin: auto;
+  width: 100%;
   max-width: 1040px;
   font-family: var(--ui);
   font-size: clamp(19px, 2.64vw, 38px);
@@ -246,7 +247,10 @@ nav a:hover { color: var(--purple); }
 .section-heading h2 span { color: #bb78e2; }
 .section-heading h2 .heading-prefix { color: inherit; }
 .section-heading p { max-width: 1000px; margin: auto; color: var(--muted); font-size: clamp(14px, 1.25vw, 18px); line-height: 1.65; }
-.stack .section-heading p { max-width: 796px; font-family: var(--ui); line-height: 1.6667; }
+.work .section-heading p,
+.stack .section-heading p { font-family: var(--ui); line-height: 1.6667; }
+.work .section-heading p { max-width: 582px; }
+.stack .section-heading p { max-width: 796px; }
 .projects { display: grid; gap: 32px; margin-top: 52px; }
 .project {
   position: relative;
@@ -358,6 +362,8 @@ nav a:hover { color: var(--purple); }
   gap: 10px;
   font: 600 16px/20px var(--ui);
 }
+.hero .actions [data-resume],
+.contact .actions [data-resume] { gap: 4px; }
 .site-footer { text-align: center; border-top: 1px solid #ffffff0f; padding: 24px; color: #9ca3af; font: 300 14px/20px var(--ui); }
 .copyright-symbol { font-size: 16px; }
 
@@ -432,8 +438,6 @@ nav a:hover { color: var(--purple); }
   .hero h1 { font-size: clamp(42px, 11vw, 60px); }
   .hero .actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero .actions .button { width: 100%; }
-  :lang(ru) .hero h1 { font-size: clamp(36px, 10.4vw, 58px); }
-  :lang(ru) .hero .actions .button { white-space: normal; }
   .badge { position: relative; inset: auto; width: min(280px, 100%); margin-top: 18px; }
   .brands { padding-block: 35px; --ticker-duration: 24s; }
   .brands ul { flex-wrap: wrap; justify-content: center; gap: 12px 20px; mask-image: none; font-size: 19px; }
