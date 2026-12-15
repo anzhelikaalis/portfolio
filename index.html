@@ -8,16 +8,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@300;400;500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=slotokong-cover">
+  <link rel="stylesheet" href="./styles.css?v=mobile-menu">
   <script defer src="projects.js?v=slotokong-cover"></script>
   <script defer src="render-projects.js?v=language"></script>
   <script defer src="language.js?v=prepositions"></script>
+  <script defer src="menu.js"></script>
 </head>
 <body>
   <header class="site-header" id="home">
     <div class="header-inner">
       <a class="brand-link" href="#home" aria-label="Home" data-ru-label="Главная"><img class="logo" src="assets/ChatGpt220261830311.png" width="82" height="48" alt=""></a>
-      <nav aria-label="Main navigation" data-ru-label="Главное меню">
+      <nav id="site-navigation" aria-label="Main navigation" data-ru-label="Главное меню">
         <a href="#work" data-ru="Проекты">Work</a>
         <a href="#about" data-ru="Обо мне">About</a>
         <a href="#contact" data-ru="Контакты">Contact</a>
@@ -25,6 +26,7 @@
       <div class="header-options">
         <span class="theme" aria-label="Dark theme" data-ru-label="Тёмная тема"><img src="assets/GraphicPortfolioAssets.svg" alt=""></span>
         <div class="language" role="group" aria-label="Language" data-ru-label="Язык"><button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="ru" data-language="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
+        <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu" data-ru-label="Меню"><span aria-hidden="true"></span></button>
       </div>
     </div>
   </header>
