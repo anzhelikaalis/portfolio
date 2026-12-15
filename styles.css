@@ -36,8 +36,9 @@ nav a:hover { color: var(--purple); }
 .theme, .language { height: 46px; border: 1px solid #d1d5db1a; background: #ffffff0f; border-radius: 100px; }
 .theme { width: 46px; display: grid; place-items: center; background: #ffffff0d; }
 .language { width: 102px; overflow: hidden; font: 600 12px/15px var(--ui); }
-.language span { flex: 1; align-self: stretch; display: grid; place-items: center; background: #1c1d20; color: #a69ab3; }
-.language span:first-child { background: #362f3c; color: #fff; }
+.language button { flex: 1; align-self: stretch; padding: 0; border: 0; background: #1c1d20; color: #a69ab3; font: inherit; cursor: pointer; }
+.language button[aria-pressed="true"] { background: #362f3c; color: #fff; }
+.language button:focus-visible { outline: 2px solid var(--purple); outline-offset: -3px; }
 
 .hero {
   position: relative;
@@ -222,6 +223,7 @@ nav a:hover { color: var(--purple); }
   font: 500 clamp(38px, 4.17vw, 60px)/1.07 var(--heading);
 }
 .section-heading h2 span { color: #bb78e2; }
+.section-heading h2 .heading-prefix { color: inherit; }
 .section-heading p { max-width: 1000px; margin: auto; color: var(--muted); font-size: clamp(14px, 1.25vw, 18px); line-height: 1.65; }
 .projects { display: grid; gap: 32px; margin-top: 52px; }
 .project {
@@ -367,6 +369,8 @@ nav a:hover { color: var(--purple); }
   .hero-content { width: 100%; }
   .hero h1 { font-size: clamp(42px, 11vw, 60px); }
   .hero .actions .button { width: min(162px, calc((100% - 12px) / 2)); padding-inline: 8px; gap: 8px; }
+  :lang(ru) .hero h1 { font-size: clamp(36px, 10.4vw, 58px); }
+  :lang(ru) .hero .actions .button { white-space: normal; }
   .badge { position: relative; inset: auto; width: min(280px, 100%); margin-top: 18px; }
   .brands { padding-block: 35px; }
   .brands ul { flex-wrap: wrap; justify-content: center; gap: 12px 20px; mask-image: none; font-size: 19px; }

@@ -8,22 +8,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@300;400;500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=mobile-layout">
-  <script defer src="projects.js"></script>
-  <script defer src="render-projects.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=language">
+  <script defer src="projects.js?v=language"></script>
+  <script defer src="render-projects.js?v=language"></script>
+  <script defer src="language.js"></script>
 </head>
 <body>
   <header class="site-header" id="home">
     <div class="header-inner">
-      <a class="brand-link" href="#home" aria-label="Home"><img class="logo" src="assets/portfolio-logo.png" width="82" height="48" alt=""></a>
-      <nav aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+      <a class="brand-link" href="#home" aria-label="Home" data-ru-label="Главная"><img class="logo" src="assets/portfolio-logo.png" width="82" height="48" alt=""></a>
+      <nav aria-label="Main navigation" data-ru-label="Главное меню">
+        <a href="#work" data-ru="Проекты">Work</a>
+        <a href="#about" data-ru="Обо мне">About</a>
+        <a href="#contact" data-ru="Контакты">Contact</a>
       </nav>
       <div class="header-options">
-        <span class="theme" aria-label="Dark theme"><img src="assets/GraphicPortfolioAssets.svg" alt=""></span>
-        <span class="language" aria-label="English selected"><span>EN</span><span>RU</span></span>
+        <span class="theme" aria-label="Dark theme" data-ru-label="Тёмная тема"><img src="assets/GraphicPortfolioAssets.svg" alt=""></span>
+        <div class="language" role="group" aria-label="Language" data-ru-label="Язык"><button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="ru" data-language="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
       </div>
     </div>
   </header>
@@ -31,12 +32,12 @@
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
-        <span class="eyebrow intro">✦ Hey, I’m Lika</span>
-        <h1 id="hero-title">I design<br><span class="hero-highlight"><span class="accent">digital</span></span><br>products</h1>
-        <p>Product Designer with 5+ years of experience across B2B and B2C. I design customer-facing interfaces and back-office tools for partners.</p>
+        <span class="eyebrow intro" data-ru="✦ Привет, я Лика">✦ Hey, I’m Lika</span>
+        <h1 id="hero-title"><span data-ru="Я создаю">I design</span><br><span class="hero-highlight"><span class="accent" data-ru="цифровые">digital</span></span><br><span data-ru="продукты">products</span></h1>
+        <p data-ru="Продуктовый дизайнер с опытом более 5 лет в B2B и B2C. Проектирую интерфейсы для клиентов и инструменты для партнёров.">Product Designer with 5+ years of experience across B2B and B2C. I design customer-facing interfaces and back-office tools for partners.</p>
         <div class="actions">
-          <a class="button button-primary" href="#work">View Work</a>
-          <span class="button" aria-disabled="true">Download CV <img src="assets/Component27.svg" alt=""></span>
+          <a class="button button-primary" href="#work" data-ru="Смотреть проекты">View Work</a>
+          <a class="button" data-resume href="assets/resume-en.pdf" download><span data-ru="Скачать резюме">Download CV</span> <img src="assets/Component27.svg" alt=""></a>
         </div>
       </div>
       <div class="badge" aria-hidden="true">
@@ -47,15 +48,15 @@
     </section>
 
     <section class="brands" aria-labelledby="brands-title">
-      <h2 id="brands-title">Brands I’ve worked with</h2>
+      <h2 id="brands-title" data-ru="Бренды, с которыми я работала">Brands I’ve worked with</h2>
       <ul>
         <li>buffbets</li><li>oro</li><li>slotokong</li><li>maxbit</li><li>yoho</li><li>luckygem</li>
         <li>hugewin</li><li>redbetz</li><li>wizardo</li><li>topacio</li><li>vivajack</li>
       </ul>
     </section>
 
-    <section class="about" id="about" aria-label="About me">
-      <p>I’m a Product Designer with 5+ years of experience <br>across B2B platforms and B2C products.<br>
+    <section class="about" id="about" aria-label="About me" data-ru-label="Обо мне">
+      <p data-ru="Я продуктовый дизайнер с опытом более 5 лет в B2B и B2C. Упрощаю регистрацию и оплату, проектирую инструменты для партнёров. Веду дизайн от прототипа до запуска и использую данные, чтобы улучшать продукт после релиза.">I’m a Product Designer with 5+ years of experience <br>across B2B platforms and B2C products.<br>
         I simplify sign-up and payment flows and design <br>back-office tools that help partners manage their projects.<br>
         I take designs from prototype to launch and use data <br>to improve the experience after release.</p>
     </section>
@@ -63,9 +64,9 @@
     <section class="work" id="work" aria-labelledby="work-title">
       <img class="flower work-flower" src="assets/Icon2.png" width="255" height="231" alt="">
       <header class="section-heading">
-        <span class="eyebrow">Portfolio</span>
-        <h2 id="work-title">Selected <span>Work</span></h2>
-        <p>Selected product design projects showcasing strategic thinking,<br> complex product design, and measurable business impact.</p>
+        <span class="eyebrow" data-ru="Портфолио">Portfolio</span>
+        <h2 id="work-title"><span class="heading-prefix" data-ru="Избранные">Selected</span> <span data-ru="проекты">Work</span></h2>
+        <p data-ru="Избранные проекты, в которых я решала сложные задачи продуктового дизайна и добивалась измеримых результатов.">Selected product design projects showcasing strategic thinking,<br> complex product design, and measurable business impact.</p>
       </header>
       <div class="container projects" id="project-list"></div>
       <template id="project-card">
@@ -85,18 +86,18 @@
     <section class="stack" id="stack" aria-labelledby="stack-title">
       <img class="flower stack-flower" src="assets/Icon1.png" width="225" height="235" alt="">
       <header class="section-heading">
-        <h2 id="stack-title">My Technology <span>Stack</span></h2>
-        <p>Utilizing cutting-edge technologies and tools to ensure the efficiency, reliability, and scalability<br> of your projects, including modern prototyping tools, frameworks, and platforms.</p>
+        <h2 id="stack-title"><span class="heading-prefix" data-ru="Мои">My Technology</span> <span data-ru="инструменты">Stack</span></h2>
+        <p data-ru="Использую современные инструменты для проектирования, прототипирования и разработки надёжных продуктов.">Utilizing cutting-edge technologies and tools to ensure the efficiency, reliability, and scalability<br> of your projects, including modern prototyping tools, frameworks, and platforms.</p>
       </header>
       <div class="container">
-        <ul class="categories" aria-label="Tool categories">
-          <li class="active"><img src="assets/Variant19.svg" alt=""> Design Tools</li>
-          <li><img src="assets/Variant20.svg" alt=""> AI</li>
-          <li><img src="assets/Variant21.svg" alt=""> Analytics Tools</li>
-          <li><img src="assets/Variant21.svg" alt=""> Analytics Tools</li>
-          <li><img src="assets/Variant22.svg" alt=""> Project Management</li>
+        <ul class="categories" aria-label="Tool categories" data-ru-label="Категории инструментов">
+          <li class="active"><img src="assets/Variant19.svg" alt=""> <span data-ru="Дизайн">Design Tools</span></li>
+          <li><img src="assets/Variant20.svg" alt=""> <span data-ru="ИИ">AI</span></li>
+          <li><img src="assets/Variant21.svg" alt=""> <span data-ru="Аналитика">Analytics Tools</span></li>
+          <li><img src="assets/Variant21.svg" alt=""> <span data-ru="Аналитика">Analytics Tools</span></li>
+          <li><img src="assets/Variant22.svg" alt=""> <span data-ru="Управление проектами">Project Management</span></li>
         </ul>
-        <ul class="tools" aria-label="Design and development tools">
+        <ul class="tools" aria-label="Design and development tools" data-ru-label="Инструменты дизайна и разработки">
           <li><span><img src="assets/Figma.svg" alt=""></span>Figma</li>
           <li><span><img src="assets/Logo.svg" alt=""></span>Framer</li>
           <li><span><img src="assets/Group1.svg" alt=""></span>Axure</li>
@@ -115,16 +116,16 @@
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Looking for the<br><span class="contact-highlight"><span class="accent">next challenge</span></span></h2>
+      <h2 id="contact-title"><span data-ru="В поиске">Looking for the</span><br><span class="contact-highlight"><span class="accent" data-ru="новых задач">next challenge</span></span></h2>
       <div class="actions">
         <span class="button contact-button-uppercase" aria-disabled="true">LinkedIn <img src="assets/Variant6.svg" alt=""></span>
-        <span class="button contact-button-uppercase" aria-disabled="true">Email</span>
+        <span class="button contact-button-uppercase" aria-disabled="true" data-ru="Почта">Email</span>
         <span class="button" aria-disabled="true">Telegram</span>
-        <span class="button" aria-disabled="true">Download CV <img src="assets/Component28.svg" alt=""></span>
+        <a class="button" data-resume href="assets/resume-en.pdf" download><span data-ru="Скачать резюме">Download CV</span> <img src="assets/Component28.svg" alt=""></a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><span class="copyright-symbol">©</span>2026 Anzhelika Melnikava</footer>
+  <footer class="site-footer"><span class="copyright-symbol">©</span><span data-ru="2026 Анжелика Мельникова">2026 Anzhelika Melnikava</span></footer>
 </body>
 </html>

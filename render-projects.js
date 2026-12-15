@@ -9,6 +9,11 @@ function projectImage(src, alt = '') {
   return img;
 }
 
+function projectText(element, english, russian) {
+  element.textContent = english;
+  if (russian) element.dataset.ru = russian;
+}
+
 for (const project of projects) {
   const card = projectTemplate.content.firstElementChild.cloneNode(true);
   card.classList.toggle('project-pending', !project.preview);
@@ -19,22 +24,27 @@ for (const project of projects) {
   } else {
     mark.remove();
   }
-  card.querySelector('h3').textContent = project.title;
-  card.querySelector('p').textContent = project.description;
+  projectText(card.querySelector('h3'), project.title, project.titleRu);
+  projectText(card.querySelector('p'), project.description, project.descriptionRu);
 
   const media = card.querySelector('.project-media');
   media.id = project.id + '-preview';
 
   if (project.preview) {
     if (project.preview.className) media.classList.add(project.preview.className);
-    media.append(projectImage(project.preview.src, project.preview.alt));
+    const preview = projectImage(project.preview.src, project.preview.alt);
+    if (project.preview.altRu) {
+      preview.dataset.enAlt = preview.alt;
+      preview.dataset.ruAlt = project.preview.altRu;
+    }
+    media.append(preview);
   } else {
     media.classList.add('coming');
     const icon = document.createElement('span');
     icon.className = 'coming-icon';
     icon.append(projectImage('assets/GraphicNdaAndProjectStates.svg'));
     const status = document.createElement('span');
-    status.textContent = project.status || 'Coming soon';
+    projectText(status, project.status || 'Coming soon', project.statusRu || (project.status ? '' : 'Скоро'));
     media.append(icon, status);
   }
 
@@ -56,7 +66,9 @@ for (const project of projects) {
   for (const button of project.buttons || []) {
     const action = document.createElement(button.url ? 'a' : 'span');
     action.className = button.primary ? 'button button-primary' : 'button';
-    action.textContent = button.label;
+    const label = document.createElement('span');
+    projectText(label, button.label, button.labelRu);
+    action.append(label);
     if (button.url) {
       action.href = button.url;
     } else {
