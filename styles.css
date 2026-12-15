@@ -224,13 +224,12 @@ nav a:hover { color: var(--purple); }
 .section-heading h2 .heading-prefix { color: inherit; }
 .work .section-heading p,
 .stack .section-heading p {
+  max-width: 582px;
   margin: auto;
   color: #AD93BE;
   font: 400 clamp(14px, 1.25vw, 18px)/calc(30 / 18) var(--ui);
   letter-spacing: 0;
 }
-.work .section-heading p { max-width: 582px; }
-.stack .section-heading p { max-width: 796px; }
 .projects { display: grid; gap: 32px; margin-top: 52px; }
 .project {
   position: relative;
