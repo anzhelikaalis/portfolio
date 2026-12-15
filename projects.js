@@ -5,7 +5,7 @@ const projects = [
     titleRu: 'Slotokong — онлайн-казино',
     description: 'Designed Slotokong’s online casino website from scratch, from site structure and wireframes to the final UI. Adapted the brand guidelines to the client’s needs and applied the visual style across the game lobby and promotional sections.',
     descriptionRu: 'Спроектировала сайт онлайн-казино Slotokong с нуля, от структуры и прототипов до готового интерфейса. Адаптировала брендбук под требования клиента и применила визуальный стиль в игровом лобби и разделах с акциями.',
-    logo: 'assets/slotokong-mark.png',
+    logo: 'assets/slotokong-mark.png?v=original',
     year: '2025',
     preview: {
       src: 'assets/Image77.png',
@@ -30,7 +30,7 @@ const projects = [
     titleRu: 'Buffbets — онлайн-казино',
     description: 'Designed Slotokong’s online casino website from scratch, from site structure and wireframes to the final UI. Adapted the brand guidelines to the client’s needs and applied the visual style across the game lobby and promotional sections.',
     descriptionRu: 'Спроектировала сайт онлайн-казино Slotokong с нуля, от структуры и прототипов до готового интерфейса. Адаптировала брендбук под требования клиента и применила визуальный стиль в игровом лобби и разделах с акциями.',
-    logo: 'assets/buffbets-mark.png',
+    logo: 'assets/buffbets-mark.png?v=original',
     year: '2026',
     status: 'Coming soon',
     statusRu: 'Скоро',

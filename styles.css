@@ -226,7 +226,6 @@ nav a:hover { color: var(--purple); }
   display: block;
   margin-bottom: 8px;
   object-fit: contain;
-  mask-image: radial-gradient(ellipse 75% 77% at center, #000 65%, transparent 98%);
 }
 .project-content h3 { font: 600 clamp(24px, 2.5vw, 36px)/1.2 var(--heading); color: #d9d9d9; }
 .project-content p { margin-top: 10px; font: 400 16px/1.75 var(--ui); color: #bfbfbf; }
