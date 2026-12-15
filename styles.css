@@ -284,7 +284,11 @@ a.button-primary:hover { filter: brightness(1.15); }
 .rive { mask: url("assets/Rive.svg") center no-repeat; }
 .contact { padding: 100px 24px; text-align: center; overflow: hidden; }
 .contact h2 { position: relative; isolation: isolate; margin-bottom: 48px; color: #d8cedd; text-transform: uppercase; font: 900 clamp(34px, 3.34vw, 48px)/.99 var(--heading); }
-.contact h2::before { width: 147px; height: min(1188px, 100vw); }
+.contact h2::before {
+  width: 300px;
+  height: min(1360px, 100vw);
+  background-image: url("assets/Ellipse5.svg"), url("assets/Ellipse5.svg");
+}
 .contact-highlight { display: inline-block; margin-top: 10px; font-weight: 600; position: relative; isolation: isolate; }
 .contact-highlight::before { content: ""; position: absolute; z-index: -1; inset: 62% -2px -8px; transform: rotate(-1.1deg); }
 .hero-highlight::before,
