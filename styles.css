@@ -254,7 +254,8 @@ nav a:hover { color: var(--purple); }
 .project-content h3 { font: 600 clamp(24px, 2.5vw, 36px)/1.2 var(--heading); color: #d9d9d9; }
 .project-content p { margin-top: 10px; font: 400 16px/1.75 var(--ui); color: #bfbfbf; }
 .project-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-.project-tiles span { aspect-ratio: 1.4; background: #ffffff30; border-radius: 10px; }
+.project-tiles span { aspect-ratio: 1.4; background: #ffffff30; border-radius: 10px; overflow: hidden; }
+.project-tiles:empty, .project-actions:empty { display: none; }
 .project-actions { display: flex; flex-wrap: wrap; gap: 12px clamp(8px, 1.4vw, 20px); margin-top: 24px; }
 .project-actions .button { flex: 1 0 auto; gap: 8px; padding-inline: 14px; }
 .project:not(.project-pending) .project-actions [aria-disabled="true"] { opacity: 1; }
@@ -269,7 +270,7 @@ nav a:hover { color: var(--purple); }
   aspect-ratio: 584 / 448;
 }
 .slotokong { background: #15101a url("assets/A2A1E52185Cabae66B60107F00565A8090B40Ec5Png.png") center / cover no-repeat; }
-.slotokong > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.project-media > img, .project-tiles img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .year { position: absolute; top: 18px; right: 18px; padding: 6px 10px; border-radius: 100px; background: #1f1b22; border: 1px solid #ffffff14; font: 500 10px var(--ui); }
 .coming { display: grid; align-content: center; justify-items: center; gap: 12px; background: linear-gradient(transparent, #09080b), #0c0b0e url("assets/Gradient.png") center / cover; }
 .coming-icon { display: grid; width: 78px; height: 78px; place-items: center; border-radius: 50%; background: #000; }

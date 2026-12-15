@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@300;400;500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=project-cards">
+  <link rel="stylesheet" href="./styles.css?v=editable-projects">
+  <script defer src="projects.js"></script>
+  <script defer src="render-projects.js"></script>
 </head>
 <body>
   <header class="site-header" id="home">
@@ -65,40 +67,19 @@
         <h2 id="work-title">Selected <span>Work</span></h2>
         <p>Selected product design projects showcasing strategic thinking,<br> complex product design, and measurable business impact.</p>
       </header>
-      <div class="container projects">
+      <div class="container projects" id="project-list"></div>
+      <template id="project-card">
         <article class="project">
           <div class="project-content">
-            <img class="project-mark" src="assets/slotokong-mark.png" width="60" height="60" alt="">
-            <h3>Slotokong — Online Casino</h3>
-            <p>Designed Slotokong’s online casino website from scratch, from site structure and wireframes to the final UI. Adapted the brand guidelines to the client’s needs and applied the visual style across the game lobby and promotional sections.</p>
-            <div class="project-tiles" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="project-actions">
-              <a class="button button-primary" href="#slotokong-preview">View Case Study</a>
-              <span class="button" aria-disabled="true">View on Behance <img src="assets/Variant6.svg" alt=""></span>
-              <span class="button" aria-disabled="true">Visit Website <img src="assets/Variant6.svg" alt=""></span>
-            </div>
+            <img class="project-mark" width="60" height="60" alt="">
+            <h3></h3>
+            <p></p>
+            <div class="project-tiles" aria-hidden="true"></div>
+            <div class="project-actions"></div>
           </div>
-          <div class="project-media slotokong" id="slotokong-preview">
-            <img src="assets/slotokong-casino.png" width="325" height="249" alt="Slotokong, 2025 — Casino case study artwork with a laptop and the game lobby" loading="lazy">
-          </div>
+          <div class="project-media"></div>
         </article>
-        <article class="project project-pending">
-          <div class="project-content">
-            <img class="project-mark" src="assets/buffbets-mark.png" width="60" height="60" alt="">
-            <h3>Buffbets — Online Casino</h3>
-            <p>Designed Slotokong’s online casino website from scratch, from site structure and wireframes to the final UI. Adapted the brand guidelines to the client’s needs and applied the visual style across the game lobby and promotional sections.</p>
-            <div class="project-tiles" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="project-actions">
-              <span class="button" aria-disabled="true">View on Behance <img src="assets/Variant6.svg" alt=""></span>
-            </div>
-          </div>
-          <div class="project-media coming">
-            <span class="year">2026</span>
-            <span class="coming-icon"><img src="assets/GraphicNdaAndProjectStates.svg" alt="" loading="lazy"></span>
-            <span>Coming soon</span>
-          </div>
-        </article>
-      </div>
+      </template>
     </section>
 
     <section class="stack" id="stack" aria-labelledby="stack-title">
