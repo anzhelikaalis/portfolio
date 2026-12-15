@@ -235,7 +235,6 @@ nav a:hover { color: var(--purple); }
 .project-tiles:empty, .project-actions:empty { display: none; }
 .project-actions { display: flex; flex-wrap: wrap; gap: 12px clamp(8px, 1.4vw, 20px); margin-top: 24px; }
 .project-actions .button { flex: 1 0 auto; gap: 8px; padding-inline: 14px; }
-.project:not(.project-pending) .project-actions [aria-disabled="true"] { opacity: 1; }
 .project-actions img { width: 12px; height: 12px; }
 .project-media {
   position: relative;

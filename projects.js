@@ -17,9 +17,9 @@ const projects = [
       'assets/slotokong-gallery-game.png?v=original',
     ],
     buttons: [
-      { label: 'View Case Study', labelRu: 'Смотреть кейс', url: '#slotokong-preview', primary: true },
-      { label: 'View on Behance', labelRu: 'Смотреть на Behance', url: '', arrow: true },
-      { label: 'Visit Website', labelRu: 'Перейти на сайт', url: '', arrow: true },
+      { label: 'View Case Study', labelRu: 'Смотреть кейс', url: '', primary: true },
+      { label: 'View on Behance', labelRu: 'Смотреть на Behance', url: 'https://www.behance.net/gallery/233150077/Slotokong-Casino-Gambling-Design', arrow: true },
+      { label: 'Visit Website', labelRu: 'Перейти на сайт', url: 'https://slotokong.com/en', arrow: true },
     ],
   },
   {
