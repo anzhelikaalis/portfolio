@@ -74,7 +74,12 @@ for (const project of projects) {
     } else {
       action.setAttribute('aria-disabled', 'true');
     }
-    if (button.arrow) action.append(projectImage('assets/Variant6.svg'));
+    if (button.arrow) {
+      const arrow = document.createElement('span');
+      arrow.className = 'button-icon button-icon-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      action.append(arrow);
+    }
     actions.append(action);
   }
 

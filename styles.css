@@ -88,7 +88,7 @@ nav a:hover { color: var(--purple); }
 .actions { justify-content: center; flex-wrap: wrap; gap: 12px; }
 .hero .actions { margin-top: 32px; }
 .hero .actions .button { width: 162px; height: 46px; padding-inline: 18px; gap: 14px; white-space: nowrap; }
-.hero .actions .button img { flex: 0 0 18px; width: 18px; height: 18px; }
+.hero .button-icon-download { background-color: #c286ff; }
 .button {
   display: inline-flex;
   min-height: 46px;
@@ -109,14 +109,21 @@ nav a:hover { color: var(--purple); }
   border-color: #a631ff;
 }
 .button:focus-visible { border-color: #c46dff; outline: 2px solid #c690fd; outline-offset: 3px; }
+.button:not(.button-primary):focus-visible { color: #c690fd; }
 .button-primary:focus-visible { background: var(--primary-highlight); border-color: #b452ff; }
 @media (hover: hover) {
   .button:where(:not([aria-disabled="true"], :disabled)):hover { border-color: #c46dff; }
+  .button:where(:not(.button-primary, [aria-disabled="true"], :disabled)):hover { color: #c690fd; }
   .button-primary:where(:not([aria-disabled="true"], :disabled)):hover { background: var(--primary-highlight); border-color: #b452ff; }
 }
+.button:where(:not(.button-primary, [aria-disabled="true"], :disabled)):active { color: #c690fd; }
 .button:where(:not([aria-disabled="true"], :disabled)):active { background: rgb(255 255 255 / 20%); border-color: #c46dff; }
 .button-primary:where(:not([aria-disabled="true"], :disabled)):active { background: var(--primary-fill); border-color: #a631ff; opacity: .75; }
 .button:is([aria-disabled="true"], :disabled) { opacity: .42; cursor: default; }
+.button-icon { display: block; flex-shrink: 0; background-color: currentColor; mask-position: center; mask-repeat: no-repeat; mask-size: contain; }
+.button-icon-download { width: 18px; height: 18px; mask-image: url("assets/Component28.svg"); }
+.button-icon-arrow { width: 12px; height: 12px; mask-image: url("assets/Variant6.svg"); }
+.button:is(:hover, :focus-visible, :active) .button-icon-download { background-color: currentColor; }
 .flower, .badge { position: absolute; pointer-events: none; }
 .flower {
   width: min(var(--flower-width), var(--flower-max-width));
@@ -235,7 +242,6 @@ nav a:hover { color: var(--purple); }
 .project-tiles:empty, .project-actions:empty { display: none; }
 .project-actions { display: flex; flex-wrap: wrap; gap: 12px clamp(8px, 1.4vw, 20px); margin-top: 24px; }
 .project-actions .button { flex: 1 0 auto; gap: 8px; padding-inline: 14px; }
-.project-actions img { width: 12px; height: 12px; }
 .project-media {
   position: relative;
   width: 100%;
