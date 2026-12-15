@@ -47,21 +47,7 @@ nav a:hover { color: var(--purple); }
   display: grid;
   place-items: start center;
   padding: clamp(56px, 5vw, 72px) 24px 80px;
-  background: #180e28 url("assets/Group1Copy3.png") center top / cover no-repeat;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("assets/Group1Copy4.png") 0 0 / 134px repeat;
-  mix-blend-mode: overlay;
-  z-index: -1;
-}
-.hero-glows {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: url("assets/Ellipse3.svg") left center no-repeat, url("assets/Ellipse2.svg") right top no-repeat, url("assets/Ellipse1.svg") right bottom no-repeat;
+  background: #080808 url("assets/hero-background.png") center / 100% 100% no-repeat;
 }
 .hero-content { position: relative; z-index: 1; text-align: center; }
 .eyebrow {
@@ -107,30 +93,6 @@ a.button-primary:hover { filter: brightness(1.15); }
   max-height: var(--flower-max-height);
   aspect-ratio: var(--flower-ratio);
   object-fit: fill;
-}
-.flower-left {
-  --flower-width: 15.6%;
-  --flower-max-width: 224.64px;
-  --flower-max-height: 235.51px;
-  --flower-ratio: 224.64 / 235.51;
-  left: max(-3.47%, calc(50% - 769.97px));
-  top: 29.12%;
-}
-.flower-upper {
-  --flower-width: 12.69%;
-  --flower-max-width: 182.74px;
-  --flower-max-height: 165.74px;
-  --flower-ratio: 182.74 / 165.74;
-  right: max(-2.48%, calc(50% - 755.71px));
-  top: -.38%;
-}
-.flower-right {
-  --flower-width: 10.22%;
-  --flower-max-width: 147.17px;
-  --flower-max-height: 281.09px;
-  --flower-ratio: 147.17 / 281.09;
-  right: max(-.01%, calc(50% - 720.14px));
-  top: 56.12%;
 }
 .badge {
   width: clamp(260px, 38.94%, 560.705px);
@@ -286,7 +248,7 @@ a.button-primary:hover { filter: brightness(1.15); }
 .site-footer { text-align: center; border-top: 1px solid #ffffff0f; padding: 24px; color: #9ca3af; font: 400 14px var(--ui); }
 
 @media (max-width: 950px) {
-  .hero { justify-items: start; padding-inline: 7%; }
+  .hero { justify-items: start; padding-inline: 7%; background-size: cover; }
   .hero-content { width: min(55%, 430px); }
   .badge { left: 53%; }
   .project { gap: 18px; }
@@ -300,7 +262,6 @@ a.button-primary:hover { filter: brightness(1.15); }
   .hero { justify-items: center; padding: 48px 20px 0; min-height: auto; }
   .hero-content { width: 100%; }
   .badge { position: relative; inset: auto; width: 260px; margin: 18px 0 -12px; }
-  .flower-left, .flower-right, .flower-upper { --flower-width: 24%; }
   .brands { padding-block: 35px; }
   .about, .work, .stack, .contact { padding-block: 60px; }
   .about br, .section-heading br { display: none; }
