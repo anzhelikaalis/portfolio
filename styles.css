@@ -28,7 +28,7 @@ a:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
   align-items: center;
 }
 .brand-link { width: 82px; height: 48px; display: grid; place-items: center; flex-shrink: 0; }
-.logo { display: block; width: 82px; max-width: 82px; height: 36px; max-height: 36px; object-fit: cover; object-position: bottom; }
+.logo { display: block; width: 100%; height: auto; }
 nav, .header-options, .language, .actions { display: flex; align-items: center; }
 nav { gap: clamp(14px, 2.4vw, 34px); font: 500 16px/24px var(--ui); color: #d4d4d4; }
 nav a:hover { color: var(--purple); }
@@ -306,7 +306,6 @@ a.button-primary:hover { filter: brightness(1.15); }
   .site-header { padding-inline: 12px; }
   .header-inner { height: 64px; padding: 0; gap: 15px; }
   .brand-link { width: 58px; }
-  .logo { width: 58px; height: 27px; }
   nav { justify-content: end; font-size: 13px; }
   .header-options { display: none; }
   .hero { justify-items: center; padding: 48px 20px 0; min-height: auto; }
