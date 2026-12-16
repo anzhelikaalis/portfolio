@@ -368,7 +368,7 @@ nav a { display: grid; align-items: center; min-height: 44px; }
 .category-icon { display: block; flex: 0 0 20px; }
 @media (hover: hover) {
   .categories .button:where(:not(:disabled)):hover {
-    color: #fff;
+    color: #cc81ff;
     border-color: #c46dff;
   }
 }
