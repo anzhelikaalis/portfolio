@@ -146,14 +146,13 @@ nav a:hover { color: var(--purple); }
   object-fit: fill;
 }
 .badge {
-  width: clamp(260px, 38.94%, 560.705px);
-  max-width: 560.705px;
-  max-height: 700.412px;
-  aspect-ratio: 560 / 700;
-  left: calc(50% + min(7.59%, 109.25px));
+  width: clamp(260px, 38.9583%, 561px);
+  aspect-ratio: 561 / 664;
+  left: calc(50% + min(7.5694%, 109px));
   top: var(--header-bottom);
+  overflow: hidden;
 }
-.badge img { display: block; width: 100%; height: auto; }
+.badge img { display: block; width: 100%; height: auto; transform: translateY(-5.14%); }
 .brands { padding: 57px 0 54px; overflow: hidden; border-bottom: 1px solid #353138; text-align: center; }
 .brands h2 { margin: 0 16px 30px; color: var(--muted); font: 400 16px/17px var(--heading); letter-spacing: .02em; text-transform: uppercase; }
 .brands ul {
