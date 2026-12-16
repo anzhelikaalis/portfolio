@@ -153,21 +153,7 @@ nav a:hover { color: var(--purple); }
   top: 0;
   overflow: hidden;
 }
-.badge-art {
-  position: absolute;
-  width: 119.9%;
-  left: -27.72%;
-  top: -11.69%;
-}
-.badge img { display: block; width: 100%; height: auto; margin-top: 9.27%; }
-.badge-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("assets/badge-top.png") top center / 100% auto no-repeat;
-  /* Use only the extended strap from the opaque Figma export. */
-  clip-path: polygon(54.65% 0, 64.06% 0, 62.21% 11.55%, 52.65% 11.55%);
-}
+.badge img { display: block; width: 100%; height: auto; }
 @media (prefers-reduced-motion: no-preference) {
   .badge { animation: badge-enter 2s linear; }
   @keyframes badge-enter {
