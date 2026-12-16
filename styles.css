@@ -370,10 +370,10 @@ nav a { display: grid; align-items: center; min-height: 44px; }
 }
 .categories [role="tab"]:where([aria-selected="true"], :not(:hover, :focus-visible, :active)) { color: #fff; }
 .categories .button:where(:not(:disabled)):active { background: var(--primary-fill); opacity: 1; }
-#tools-tab-design { --category-icon: url("assets/technology/tab-design.png"); }
-#tools-tab-ai { --category-icon: url("assets/technology/tab-ai.png"); }
-#tools-tab-analytics { --category-icon: url("assets/technology/tab-analytics.png"); }
-#tools-tab-management { --category-icon: url("assets/technology/tab-management.png"); }
+#tools-tab-design { --category-icon: url("assets/technology/tab-design.svg"); }
+#tools-tab-ai { --category-icon: url("assets/technology/tab-ai.svg"); }
+#tools-tab-analytics { --category-icon: url("assets/technology/tab-analytics.svg"); }
+#tools-tab-management { --category-icon: url("assets/technology/tab-management.svg"); }
 .category-icon {
   flex: 0 0 20px;
   height: 20px;
