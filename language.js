@@ -25,6 +25,35 @@ const translatedLabels = [...document.querySelectorAll('[data-ru-label]')].map(e
   russian: element.dataset.ruLabel,
 }));
 
+const heroName = document.querySelector('.hero-name');
+
+function animateHeroName() {
+  if (!heroName.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const line = document.createElement('span');
+  let letterIndex = 0;
+  for (const character of heroName.textContent) {
+    if (/\s/u.test(character)) {
+      line.append(character);
+      continue;
+    }
+
+    const letter = document.createElement('span');
+    letter.textContent = character;
+    line.append(letter);
+
+    // Figma reveals each character over 276 ms, staggered across a 2 s loop.
+    const start = letterIndex++ * 237.3377 / 2000;
+    letter.animate([
+      { opacity: 0, offset: 0 },
+      { opacity: 0, offset: start, easing: 'ease-out' },
+      { opacity: 1, offset: start + 275.974 / 2000 },
+      { opacity: 1, offset: 1 },
+    ], { duration: 2000, iterations: Infinity });
+  }
+  heroName.replaceChildren(line);
+}
+
 function setLanguage(language) {
   const russian = language === 'ru';
   document.documentElement.lang = language;
@@ -37,6 +66,8 @@ function setLanguage(language) {
       translation.element.replaceChildren(...translation.english);
     }
   }
+
+  animateHeroName();
 
   for (const translation of translatedLabels) {
     translation.element.setAttribute('aria-label', russian ? translation.russian : translation.english);

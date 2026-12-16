@@ -65,29 +65,23 @@ nav a:hover { color: var(--purple); }
   font: 500 13px var(--ui);
   color: #e2d6e8;
 }
-.intro { letter-spacing: 1px; }
 .hero h1 {
-  margin: 20px 0 22px;
-  font: 800 clamp(53px, 5vw, 72px)/.94 var(--heading);
-  text-transform: uppercase;
-  letter-spacing: -.025em;
+  display: grid;
+  justify-items: center;
+  margin: 0 0 24px;
+  color: #fff;
+  font: 600 clamp(34px, 4.167vw, 60px)/1.128 var(--heading);
 }
-.hero-highlight {
-  position: relative;
-  isolation: isolate;
-  display: inline-block;
+.hero-greeting { font-size: clamp(36px, 4.306vw, 62px); font-weight: 500; line-height: 1.097; }
+.hero-name {
+  display: grid;
+  align-content: end;
+  min-height: .867em;
+  color: #cc81ff;
+  font: 400 clamp(64px, 8.333vw, 120px)/.6 "Pinyon Script", cursive;
+  margin-bottom: 10px;
 }
-.hero-highlight::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  bottom: -0.022em;
-  width: 4.3165em;
-  height: 0.335em;
-  transform: translateX(-50%) rotate(.73deg) skewX(-1.08deg);
-  pointer-events: none;
-}
+.hero-name:lang(ru) { font-family: var(--heading); font-size: clamp(52px, 6vw, 86px); font-style: italic; line-height: 1; }
 .hero p { max-width: 451px; margin-inline: auto; font: 400 clamp(16px, 1.4vw, 19px)/1.5 var(--ui); }
 .actions { justify-content: center; flex-wrap: wrap; gap: 12px; }
 .hero .actions { margin-top: 32px; }
@@ -340,7 +334,6 @@ nav a:hover { color: var(--purple); }
 .contact h2 { position: relative; isolation: isolate; margin-bottom: 48px; color: #d8cedd; text-transform: uppercase; font: 900 clamp(34px, 3.34vw, 48px)/.82 var(--heading); }
 .contact-highlight { display: inline-block; margin-top: 12px; font-weight: 600; position: relative; isolation: isolate; }
 .contact-highlight::before { content: ""; position: absolute; z-index: -1; inset: 62% -2px -8px; transform: rotate(-1.1deg); }
-.hero-highlight::before,
 .contact-highlight::before { border-radius: 10px; background: rgb(194 134 255 / 14%); }
 .contact .actions { gap: 16px; }
 .contact .button {
@@ -423,7 +416,6 @@ nav a:hover { color: var(--purple); }
     background-size: 100% auto, cover;
   }
   .hero-content { width: 100%; }
-  .hero h1 { font-size: clamp(42px, 11vw, 60px); }
   .hero .actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero .actions .button { width: 100%; }
   .badge { position: relative; inset: auto; width: min(280px, 100%); margin-top: 18px; }
