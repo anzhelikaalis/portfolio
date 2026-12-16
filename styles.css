@@ -567,6 +567,9 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   .about { padding-inline: 16px; text-align: left; }
   .about p { font-size: 28px; line-height: 38px; }
   .section-heading br { display: none; }
+  .work .section-heading { padding-inline: 16px; }
+  .work .section-heading h2 { font-size: 40px; }
+  .work .section-heading p { font-size: 16px; line-height: 28px; }
   .stack .section-heading { padding-inline: 16px; }
   .stack .section-heading h2 { margin-bottom: 12px; font-size: 40px; line-height: 44px; }
   .stack .section-heading p { font-size: 16px; line-height: 30px; }
