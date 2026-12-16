@@ -3,6 +3,34 @@ const projectTemplate = document.querySelector('#project-card');
 const projectArrow = document.querySelector('#project-link-arrow').content.firstElementChild;
 const projectImageDialog = document.querySelector('.project-image-dialog');
 const enlargedProjectImage = projectImageDialog.querySelector('img');
+const projectImageNavigation = projectImageDialog.querySelector('.project-image-navigation');
+let openedProjectImages = [];
+let openedProjectImageIndex = 0;
+
+function showProjectImage(index) {
+  openedProjectImageIndex = index;
+  enlargedProjectImage.src = openedProjectImages[index].src;
+  enlargedProjectImage.alt = document.documentElement.lang === 'ru'
+    ? `Изображение проекта ${index + 1} из ${openedProjectImages.length}`
+    : `Project image ${index + 1} of ${openedProjectImages.length}`;
+}
+
+function stepProjectImage(step) {
+  const count = openedProjectImages.length;
+  if (count < 2) return;
+  showProjectImage((openedProjectImageIndex + step + count) % count);
+}
+
+projectImageNavigation.addEventListener('click', event => {
+  const button = event.target.closest('[data-image-step]');
+  if (button) stepProjectImage(Number(button.dataset.imageStep));
+});
+
+projectImageDialog.addEventListener('keydown', event => {
+  if (openedProjectImages.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  stepProjectImage(event.key === 'ArrowLeft' ? -1 : 1);
+});
 
 projectImageDialog.addEventListener('click', event => {
   if (event.target === projectImageDialog) projectImageDialog.close();
@@ -63,6 +91,8 @@ for (const project of projects) {
   }
 
   const tiles = card.querySelector('.project-tiles');
+  const gallery = (project.tiles || []).flatMap((src, index) =>
+    src ? [{ index, src: project.fullSizeTiles?.[index] || src }] : []);
   for (const [index, src] of (project.tiles || []).entries()) {
     const tile = document.createElement(src ? 'button' : 'span');
     if (src) {
@@ -71,8 +101,9 @@ for (const project of projects) {
       tile.dataset.ruLabel = `Увеличить изображение проекта ${index + 1}`;
       tile.append(projectImage(src));
       tile.addEventListener('click', () => {
-        enlargedProjectImage.src = project.fullSizeTiles?.[index] || src;
-        enlargedProjectImage.alt = tile.getAttribute('aria-label');
+        openedProjectImages = gallery;
+        projectImageNavigation.hidden = gallery.length < 2;
+        showProjectImage(gallery.findIndex(image => image.index === index));
         projectImageDialog.showModal();
       });
     } else {

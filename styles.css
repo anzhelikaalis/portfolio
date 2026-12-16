@@ -340,6 +340,9 @@ nav a { display: grid; align-items: center; min-height: 44px; }
 .project-image-dialog::backdrop { background: rgb(0 0 0 / 82%); }
 .project-image-dialog img { display: block; max-width: 100%; max-height: 85dvh; border-radius: 24px; object-fit: contain; }
 .project-image-dialog form { position: absolute; top: 8px; right: 8px; }
+.project-image-navigation { position: absolute; inset: 50% 8px auto; transform: translateY(-50%); display: flex; justify-content: space-between; pointer-events: none; }
+.project-image-navigation[hidden] { display: none; }
+.project-image-navigation .button { pointer-events: auto; }
 .project-image-dialog .button { width: 44px; min-height: 44px; padding: 0; background: #15101a; font-size: 24px; cursor: pointer; }
 .project-tiles:empty, .project-actions:empty { display: none; }
 .project-actions { display: flex; flex-wrap: wrap; gap: 12px clamp(8px, 1.4vw, 20px); margin-top: 24px; }

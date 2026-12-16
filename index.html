@@ -34,9 +34,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@300;400;500;600;700&family=Pinyon+Script&amp;family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=project-image-full">
+  <link rel="stylesheet" href="./styles.css?v=project-image-gallery">
   <script defer src="projects.js?v=project-image-full"></script>
-  <script defer src="render-projects.js?v=project-image-full"></script>
+  <script defer src="render-projects.js?v=project-image-gallery"></script>
   <script defer src="language.js?v=hero-once"></script>
   <script defer src="menu.js"></script>
   <script defer src="section-nav.js?v=section-underline"></script>
@@ -202,6 +202,10 @@
       <button type="submit" class="button" aria-label="Close image" data-ru-label="Закрыть изображение" autofocus>×</button>
     </form>
     <img alt="">
+    <div class="project-image-navigation" hidden>
+      <button type="button" class="button" data-image-step="-1" aria-label="Previous image" data-ru-label="Предыдущее изображение">←</button>
+      <button type="button" class="button" data-image-step="1" aria-label="Next image" data-ru-label="Следующее изображение">→</button>
+    </div>
   </dialog>
 
   <footer class="site-footer"><span class="copyright-symbol">©</span><span data-ru="2026 Анжелика Мельникова">2026 Anzhelika Melnikava</span></footer>
