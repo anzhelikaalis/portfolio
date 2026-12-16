@@ -46,7 +46,7 @@ function animateHeroName() {
     const start = letterIndex++ * 237.3377 / 2000;
     letter.animate([
       { opacity: 0, offset: 0 },
-      { opacity: 0, offset: start, easing: 'ease-out' },
+      { opacity: 0, offset: start, easing: 'cubic-bezier(0, 0, 0.58, 1)' },
       { opacity: 1, offset: start + 275.974 / 2000 },
       { opacity: 1, offset: 1 },
     ], { duration: 2000, iterations: Infinity });

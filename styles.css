@@ -7,8 +7,9 @@
   --heading: Geist, system-ui, sans-serif;
   --body: Poppins, system-ui, sans-serif;
   --ui: Onest, system-ui, sans-serif;
-  --header-height: 80px;
-  scroll-padding-top: var(--header-height);
+  --header-height: 72px;
+  --header-inset: 16px;
+  scroll-padding-top: calc(var(--header-height) + 2 * var(--header-inset));
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -23,24 +24,37 @@ a:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
 .container { width: min(1244px, calc(100% - clamp(40px, 13.6vw, 196px))); margin-inline: auto; }
 .accent { background: linear-gradient(90deg, #c46dff, #9100ff); color: transparent; background-clip: text; }
 
-.site-header { position: sticky; top: 0; z-index: 2; background: #07080a; box-shadow: inset 0 -1px #353138; padding-inline: clamp(24px, 6.8056vw, 98px); }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: var(--header-inset) clamp(16px, 2.5vw, 36px) 0;
+  margin-bottom: calc(-1 * (var(--header-height) + var(--header-inset)));
+  pointer-events: none;
+}
 .header-inner {
   height: var(--header-height);
-  padding: 16px clamp(12px, 2.2222vw, 32px);
+  padding-inline: clamp(14px, 2.2222vw, 32px);
+  border: 1px solid #ffffff05;
+  border-radius: 50px;
+  background: #ffffff0a;
+  backdrop-filter: blur(17.4px);
+  pointer-events: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.brand-link { width: 82px; height: 48px; display: grid; place-items: center; flex-shrink: 0; }
+.brand-link { width: 82px; height: 36px; display: grid; place-items: center; flex-shrink: 0; }
 .logo { display: block; width: 100%; height: 100%; object-fit: contain; }
 nav, .header-options, .language, .actions { display: flex; align-items: center; }
-nav { gap: clamp(14px, 2.4vw, 34px); font: 500 16px/24px var(--ui); color: #d4d4d4; }
+nav { gap: clamp(14px, 2.2222vw, 32px); font: 400 16px var(--heading); color: #fff; }
+nav a { display: grid; align-items: center; min-height: 44px; }
 nav a:hover { color: var(--purple); }
 .header-options { gap: 10px; }
 .theme, .language { height: 46px; border: 1px solid #d1d5db1a; background: #ffffff0f; border-radius: 100px; }
 .theme { width: 46px; display: grid; place-items: center; background: #ffffff0d; }
-.language { width: 102px; overflow: hidden; font: 600 12px/15px var(--ui); }
-.language button { flex: 1; align-self: stretch; padding: 0; border: 0; background: #1c1d20; color: #a69ab3; font: inherit; cursor: pointer; }
+.language { width: 102px; overflow: hidden; font: 600 10px var(--ui); }
+.language button { flex: 1; align-self: stretch; padding: 0; border: 0; background: #1c1d20; color: #869081; font: inherit; cursor: pointer; }
 .language button[aria-pressed="true"] { background: #362f3c; color: #fff; }
 .language button:focus-visible { outline: 2px solid var(--purple); outline-offset: -3px; }
 .menu-toggle { display: none; }
@@ -49,10 +63,10 @@ nav a:hover { color: var(--purple); }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: clamp(560px, 50vw, 720px);
+  min-height: clamp(620px, 55.556vw, 800px);
   display: grid;
   place-items: start center;
-  padding: clamp(56px, 5vw, 72px) 24px 80px;
+  padding: clamp(144px, 14.445vw, 208px) 24px 80px;
   background: #080808 url("assets/hero-background.png") center / 100% 100% no-repeat;
 }
 .hero-content { position: relative; z-index: 1; text-align: center; }
@@ -361,8 +375,8 @@ nav a:hover { color: var(--purple); }
   .header-inner {
     display: grid;
     grid-template-columns: 1fr auto;
-    padding: 0;
-    gap: 12px;
+    padding-inline: clamp(8px, 2.5vw, 14px);
+    gap: 8px;
   }
   .brand-link { width: 66px; }
   .header-options { grid-row: 1; grid-column: 2; gap: 8px; }
@@ -396,7 +410,7 @@ nav a:hover { color: var(--purple); }
   .menu-toggle:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
   .header-inner nav {
     position: absolute;
-    inset: calc(100% + 8px) 16px auto;
+    inset: calc(100% + 8px) 0 auto;
     display: none;
     padding: 8px;
     gap: 4px;
@@ -409,7 +423,7 @@ nav a:hover { color: var(--purple); }
   .header-inner nav a { display: block; min-height: 44px; padding: 10px 12px; }
   .hero {
     justify-items: center;
-    padding: 48px 16px 16px;
+    padding: 128px 16px 16px;
     min-height: auto;
     background-image: url("assets/hero-background.png"), radial-gradient(ellipse at 50% 65%, #231237, #080808 74%);
     background-position: center top, center;
