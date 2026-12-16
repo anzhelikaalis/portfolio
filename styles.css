@@ -165,12 +165,12 @@ nav a { display: grid; align-items: center; min-height: 44px; }
 .button-primary:focus-visible { background: var(--primary-highlight); border-color: #b452ff; }
 @media (hover: hover) {
   .button:where(:not([aria-disabled="true"], :disabled)):hover { border-color: #c46dff; }
-  .button:where(:not([aria-disabled="true"], :disabled)):hover { color: var(--interaction-accent); }
-  .button-primary:where(:not([aria-disabled="true"], :disabled)):hover { background: var(--primary-highlight); border-color: #b452ff; }
+  .button:where(:not(.button-primary, [aria-disabled="true"], :disabled)):hover { color: var(--interaction-accent); }
+  .button-primary:where(:not([aria-disabled="true"], :disabled)):hover { color: #fff; background: var(--primary-highlight); border-color: #b452ff; }
 }
 .button:where(:not(.button-primary, [aria-disabled="true"], :disabled)):active { color: var(--interaction-accent); }
 .button:where(:not([aria-disabled="true"], :disabled)):active { background: rgb(255 255 255 / 20%); border-color: #c46dff; }
-.button-primary:where(:not([aria-disabled="true"], :disabled)):active { background: var(--primary-fill); border-color: #a631ff; opacity: .75; }
+.button-primary:where(:not([aria-disabled="true"], :disabled)):active { background: var(--primary-fill); border-color: #a631ff; }
 .button:is([aria-disabled="true"], :disabled) { opacity: .42; cursor: default; }
 .button-icon-download { display: block; flex: 0 0 18px; }
 .button-icon-arrow { display: block; flex: 0 0 12px; }
