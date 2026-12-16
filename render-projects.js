@@ -109,7 +109,10 @@ for (const project of projects) {
     icon.append(projectImage('assets/GraphicNdaAndProjectStates.svg'));
     const status = document.createElement('span');
     projectText(status, project.status || 'Coming soon', project.statusRu || (project.status ? '' : 'Скоро'));
-    media.append(icon, status);
+    const comingContent = document.createElement('div');
+    comingContent.className = 'coming-content';
+    comingContent.append(icon, status);
+    media.append(comingContent);
   }
 
   if (project.year) {

@@ -375,13 +375,14 @@ nav a { display: grid; align-items: center; min-height: 44px; }
 }
 .project-media > img, .project-tiles img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-media > img { transition: transform 320ms cubic-bezier(.22, 1, .36, 1); }
-  .project-media:hover > img { transform: scale(1.06); }
+  .project-media > :is(img, .coming-content) { transition: transform 320ms cubic-bezier(.22, 1, .36, 1); }
+  .project-media:hover > :is(img, .coming-content) { transform: scale(1.06); }
 }
 .year { position: absolute; top: 18px; right: 18px; padding: 6px 10px; border-radius: 100px; background: #1f1b22; border: 1px solid #ffffff14; font: 500 10px var(--ui); }
-.coming { display: grid; align-content: center; justify-items: center; gap: 12px; background: linear-gradient(transparent, #09080b), #0c0b0e url("assets/Gradient.png") center / cover; }
+.coming { display: grid; place-items: center; background: linear-gradient(transparent, #09080b), #0c0b0e url("assets/Gradient.png") center / cover; }
+.coming-content { display: grid; justify-items: center; gap: 12px; }
 .coming-icon { display: grid; width: 78px; height: 78px; place-items: center; border-radius: 50%; background: #000; }
-.coming > span:last-child { color: #c9abdc; font: 400 14px var(--ui); letter-spacing: .14em; text-transform: uppercase; }
+.coming-content > span:last-child { color: #c9abdc; font: 400 14px var(--ui); letter-spacing: .14em; text-transform: uppercase; }
 .stack { padding: 100px 0; }
 .stack-flower {
   --flower-width: 15.61%;
