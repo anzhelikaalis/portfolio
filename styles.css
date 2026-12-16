@@ -557,6 +557,7 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   }
   .hero-content { width: 100%; }
   .hero-name:lang(en) { font-size: min(90px, calc((100vw - 32px) / 3.81)); white-space: nowrap; }
+  .hero p { font-size: 18px; line-height: 28.5px; }
   .hero .actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero .actions .button { width: 100%; }
   .badge { display: none; }
