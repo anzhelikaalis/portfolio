@@ -491,7 +491,7 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   }
   .brand-link { width: 66px; }
   .header-options { grid-row: 1; grid-column: 2; gap: 8px; }
-  .header-options .theme { width: 44px; height: 44px; }
+  .header-options .theme { display: none; order: 1; }
   .header-options .language { width: 88px; height: 44px; }
   .menu-toggle {
     display: grid;
@@ -499,25 +499,15 @@ nav a { display: grid; align-items: center; min-height: 44px; }
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid #d1d5db1a;
-    border-radius: 50%;
-    background: #ffffff0f;
+    order: 2;
+    border: 1px solid #a631ff;
+    border-radius: 14px;
+    background: linear-gradient(to bottom, #c46dff, #9100ff);
     color: #fff;
     cursor: pointer;
   }
-  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
-    width: 18px;
-    height: 2px;
-    border-radius: 2px;
-    background: currentColor;
-  }
-  .menu-toggle span { position: relative; }
-  .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
-  .menu-toggle span::before { top: -5px; }
-  .menu-toggle span::after { top: 5px; }
-  .menu-toggle[aria-expanded="true"] span { background: transparent; }
-  .menu-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
-  .menu-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+  .menu-icon-close, .menu-toggle[aria-expanded="true"] .menu-icon-open { display: none; }
+  .menu-toggle[aria-expanded="true"] .menu-icon-close { display: block; }
   .menu-toggle:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
   .header-inner nav {
     position: absolute;
@@ -559,7 +549,7 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   }
   .hero {
     justify-items: center;
-    padding: calc(var(--header-bottom) + 48px) 16px 16px;
+    padding: calc(var(--header-bottom) + 72px) 16px 16px;
     min-height: calc(var(--header-bottom) + 630px);
     background-image: url("assets/hero-background-mobile.png");
     background-position: center bottom;

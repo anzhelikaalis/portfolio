@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@300;400;500;600;700&family=Pinyon+Script&amp;family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=mobile-menu-panel">
+  <link rel="stylesheet" href="./styles.css?v=mobile-header-controls">
   <script defer src="projects.js?v=project-image-full"></script>
   <script defer src="render-projects.js?v=gallery-crossfade"></script>
   <script defer src="language.js?v=mobile-menu-panel"></script>
@@ -60,7 +60,10 @@
       <div class="header-options">
         <span class="theme" aria-label="Dark theme" data-ru-label="Тёмная тема"><img src="assets/GraphicPortfolioAssets.svg" alt=""></span>
         <div class="language" role="group" aria-label="Language" data-ru-label="Язык"><button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="ru" data-language="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
-        <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu" data-ru-label="Меню"><span aria-hidden="true"></span></button>
+        <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu" data-ru-label="Меню">
+          <svg class="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+          <svg class="menu-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
       </div>
     </div>
   </header>
