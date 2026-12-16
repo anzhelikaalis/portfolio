@@ -13,7 +13,7 @@ async function showProjectImage(index, animate = false) {
   openedProjectImageIndex = index;
   const { thumbnail, src } = openedProjectImages[index];
   const preview = new Image();
-  preview.src = thumbnail;
+  preview.src = animate ? src : thumbnail;
   preview.alt = document.documentElement.lang === 'ru'
     ? `Изображение проекта ${index + 1} из ${openedProjectImages.length}`
     : `Project image ${index + 1} of ${openedProjectImages.length}`;
@@ -21,17 +21,29 @@ async function showProjectImage(index, animate = false) {
     try {
       await preview.decode();
     } catch {
-      // The full-size image may still load if its thumbnail fails.
+      if (src === thumbnail || request !== projectImageRequest) return;
+      preview.src = thumbnail;
+      try {
+        await preview.decode();
+      } catch {
+        return;
+      }
     }
     if (!projectImageDialog.open || request !== projectImageRequest) return;
   }
-  enlargedProjectImage.replaceWith(preview);
-  enlargedProjectImage = preview;
-  if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    preview.animate?.([{ opacity: .45 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+  const previous = enlargedProjectImage;
+  if (animate && preview.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    previous.classList.add('project-image-outgoing');
+    previous.setAttribute('aria-hidden', 'true');
+    previous.after(preview);
+    const transition = preview.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+    transition.finished.then(() => previous.remove(), () => previous.remove());
+  } else {
+    previous.replaceWith(preview);
   }
+  enlargedProjectImage = preview;
 
-  if (src === thumbnail) return;
+  if (animate || src === thumbnail) return;
   const fullImage = new Image();
   fullImage.src = src;
   try {
