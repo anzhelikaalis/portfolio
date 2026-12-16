@@ -566,12 +566,16 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   .about { padding-inline: 16px; text-align: left; }
   .about p { font-size: 28px; line-height: 38px; }
   .section-heading br { display: none; }
-  .project { grid-template-columns: minmax(0, 1fr); padding: clamp(14px, 4vw, 22px); min-height: 0; gap: 22px; }
+  .projects { width: calc(100% - 32px); }
+  .project { grid-template-columns: minmax(0, 1fr); padding: 0; min-height: 0; gap: 0; }
   .project::before { inset: 0; }
-  .project-actions { gap: 8px; }
-  .project-actions .button { flex: 1 1 132px; padding-inline: 10px; text-align: center; }
-  .project-actions .button-primary { flex-basis: 100%; }
-  .project-media { justify-self: center; }
+  .project-media { grid-row: 1; justify-self: center; max-width: none; max-height: none; border-radius: 16px 16px 0 0; }
+  .project-content { padding: 20px 16px 24px; }
+  .project-tiles { display: none; }
+  .project-actions:not(:empty) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .project-actions .button { min-width: 0; padding-inline: 6px; gap: 4px; text-align: center; }
+  .project-actions .button-primary,
+  .project-actions .button:only-child { grid-column: 1 / -1; }
   .coming-icon { width: 54px; height: 54px; }
   .work-flower { --flower-width: 33%; top: 205px; }
   .stack-content { width: calc(100% - 32px); }
