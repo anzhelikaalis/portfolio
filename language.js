@@ -69,6 +69,31 @@ function setLanguage(language) {
 
   animateHeroName();
 
+  for (const link of document.querySelectorAll('#site-navigation a')) {
+    const label = link.textContent;
+    const word = document.createElement('span');
+    word.className = 'nav-roll';
+    word.setAttribute('aria-hidden', 'true');
+
+    [...label].forEach((character, index) => {
+      const letter = document.createElement('span');
+      letter.className = 'nav-roll-letter';
+      const faces = document.createElement('span');
+      faces.className = 'nav-roll-faces';
+      faces.style.setProperty('--roll-delay', `${index * 30}ms`);
+      for (let face = 0; face < 2; face++) {
+        const copy = document.createElement('span');
+        copy.textContent = character;
+        faces.append(copy);
+      }
+      letter.append(faces);
+      word.append(letter);
+    });
+
+    link.setAttribute('aria-label', label);
+    link.replaceChildren(word);
+  }
+
   for (const translation of translatedLabels) {
     translation.element.setAttribute('aria-label', russian ? translation.russian : translation.english);
   }

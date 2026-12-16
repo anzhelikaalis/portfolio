@@ -51,6 +51,19 @@ nav, .header-options, .language, .actions { display: flex; align-items: center; 
 nav { gap: clamp(14px, 2.2222vw, 32px); font: 400 16px var(--heading); color: #fff; }
 nav a { display: grid; align-items: center; min-height: 44px; }
 nav a:hover { color: var(--purple); }
+.nav-roll { display: inline-flex; line-height: 1.35; }
+.nav-roll-letter { height: 1.35em; overflow: hidden; white-space: pre; }
+.nav-roll-faces { display: grid; }
+@media (prefers-reduced-motion: no-preference) {
+  .nav-roll-faces { transition: transform 340ms cubic-bezier(.22, 1, .36, 1) var(--roll-delay); }
+  #site-navigation a:focus-visible .nav-roll-faces { transform: translateY(-50%); }
+  @media (hover: hover) {
+    #site-navigation a { transition: color 220ms ease; }
+    #site-navigation:has(a:hover) a:not(:hover, :focus-visible) { color: #a69ab3; }
+    #site-navigation a:hover { color: #fff; }
+    #site-navigation a:hover .nav-roll-faces { transform: translateY(-50%); }
+  }
+}
 .header-options { gap: 10px; }
 .theme, .language { height: 46px; border: 1px solid #d1d5db1a; background: #ffffff0f; border-radius: 100px; }
 .theme { width: 46px; display: grid; place-items: center; background: #ffffff0d; }
