@@ -590,7 +590,7 @@ nav a { display: grid; align-items: center; min-height: 44px; }
     padding-block: 4px 8px;
     scrollbar-width: thin;
   }
-  .categories .button { flex: 0 0 auto; padding-inline: 12px; }
+  .categories .button { flex: 0 0 auto; padding: 12px; }
   .tools { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
   .tools li {
     display: flex;
