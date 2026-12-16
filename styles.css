@@ -549,9 +549,9 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   }
   .hero {
     justify-items: center;
-    padding: calc(var(--header-bottom) + 72px) 16px 16px;
+    padding: calc(var(--header-bottom) + 82px) 16px 16px;
     min-height: calc(var(--header-bottom) + 630px);
-    background-image: url("assets/hero-background-mobile.png");
+    background-image: url("assets/hero-background-mobile.png?v=82");
     background-position: center bottom;
     background-size: 100% calc(100% - var(--header-bottom));
   }
