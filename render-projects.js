@@ -2,17 +2,31 @@ const projectList = document.querySelector('#project-list');
 const projectTemplate = document.querySelector('#project-card');
 const projectArrow = document.querySelector('#project-link-arrow').content.firstElementChild;
 const projectImageDialog = document.querySelector('.project-image-dialog');
-const enlargedProjectImage = projectImageDialog.querySelector('img');
+let enlargedProjectImage = projectImageDialog.querySelector('img');
 const projectImageNavigation = projectImageDialog.querySelector('.project-image-navigation');
 let openedProjectImages = [];
 let openedProjectImageIndex = 0;
 
 function showProjectImage(index) {
   openedProjectImageIndex = index;
-  enlargedProjectImage.src = openedProjectImages[index].src;
-  enlargedProjectImage.alt = document.documentElement.lang === 'ru'
+  const { thumbnail, src } = openedProjectImages[index];
+  const preview = new Image();
+  preview.src = thumbnail;
+  preview.alt = document.documentElement.lang === 'ru'
     ? `Изображение проекта ${index + 1} из ${openedProjectImages.length}`
     : `Project image ${index + 1} of ${openedProjectImages.length}`;
+  enlargedProjectImage.replaceWith(preview);
+  enlargedProjectImage = preview;
+
+  if (src === thumbnail) return;
+  const fullImage = new Image();
+  fullImage.alt = preview.alt;
+  fullImage.addEventListener('load', () => {
+    if (!projectImageDialog.open || enlargedProjectImage !== preview) return;
+    preview.replaceWith(fullImage);
+    enlargedProjectImage = fullImage;
+  }, { once: true });
+  fullImage.src = src;
 }
 
 function stepProjectImage(step) {
@@ -92,7 +106,7 @@ for (const project of projects) {
 
   const tiles = card.querySelector('.project-tiles');
   const gallery = (project.tiles || []).flatMap((src, index) =>
-    src ? [{ index, src: project.fullSizeTiles?.[index] || src }] : []);
+    src ? [{ index, thumbnail: src, src: project.fullSizeTiles?.[index] || src }] : []);
   for (const [index, src] of (project.tiles || []).entries()) {
     const tile = document.createElement(src ? 'button' : 'span');
     if (src) {
