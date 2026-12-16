@@ -85,7 +85,6 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   #site-navigation a:focus-visible .nav-roll-faces { transform: translateY(-50%); }
   @media (hover: hover) {
     #site-navigation a { transition: color 220ms ease; }
-    #site-navigation:has(a:hover) a:not(:hover, :focus-visible, [aria-current]) { color: #a69ab3; }
     #site-navigation a:hover .nav-roll-faces { transform: translateY(-50%); }
   }
 }
