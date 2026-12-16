@@ -42,14 +42,14 @@ function animateHeroName() {
     letter.textContent = character;
     line.append(letter);
 
-    // Figma reveals each character over 276 ms, staggered across a 2 s loop.
+    // Reveal each character over 276 ms, staggered across a 2 s entrance.
     const start = letterIndex++ * 237.3377 / 2000;
     letter.animate([
       { opacity: 0, offset: 0 },
       { opacity: 0, offset: start, easing: 'cubic-bezier(0, 0, 0.58, 1)' },
       { opacity: 1, offset: start + 275.974 / 2000 },
       { opacity: 1, offset: 1 },
-    ], { duration: 2000, iterations: Infinity });
+    ], { duration: 2000 });
   }
   heroName.replaceChildren(line);
 }
@@ -66,8 +66,6 @@ function setLanguage(language) {
       translation.element.replaceChildren(...translation.english);
     }
   }
-
-  animateHeroName();
 
   for (const link of document.querySelectorAll('#site-navigation a')) {
     const label = link.textContent;
@@ -109,6 +107,7 @@ function setLanguage(language) {
 }
 
 setLanguage(initialLanguage);
+animateHeroName();
 for (const button of languageButtons) {
   button.addEventListener('click', () => {
     const { language } = button.dataset;
