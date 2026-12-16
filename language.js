@@ -54,6 +54,22 @@ function animateHeroName() {
   heroName.replaceChildren(line);
 }
 
+async function animateMobileHeroName() {
+  const originalText = heroName.firstChild;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  heroName.style.visibility = 'hidden';
+  try {
+    await document.fonts?.load('90px "Pinyon Script"', heroName.textContent);
+  } catch {
+    // Reveal the name with the fallback font if the web font fails.
+  } finally {
+    heroName.style.removeProperty('visibility');
+  }
+  if (heroName.firstChild === originalText && !reduceMotion.matches) {
+    heroName.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 650, easing: 'ease-out' });
+  }
+}
+
 function setLanguage(language) {
   const russian = language === 'ru';
   document.documentElement.lang = language;
@@ -107,10 +123,15 @@ function setLanguage(language) {
 }
 
 setLanguage(initialLanguage);
-animateHeroName();
+if (initialLanguage === 'en' && matchMedia('(max-width: 650px)').matches) {
+  animateMobileHeroName();
+} else {
+  animateHeroName();
+}
 for (const button of languageButtons) {
   button.addEventListener('click', () => {
     const { language } = button.dataset;
+    heroName.style.removeProperty('visibility');
     setLanguage(language);
     try {
       localStorage.setItem(languageStorageKey, language);
