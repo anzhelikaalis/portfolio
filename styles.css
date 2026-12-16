@@ -537,15 +537,14 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   .hero {
     justify-items: center;
     padding: calc(var(--header-bottom) + 48px) 16px 16px;
-    min-height: auto;
-    background-image: url("assets/hero-background.png"), radial-gradient(ellipse at 50% 65%, #231237, #080808 74%);
-    background-position: center top, center;
-    background-size: 100% auto, cover;
+    min-height: calc(var(--header-bottom) + 630px);
+    background-position: center bottom;
+    background-size: 100% calc(100% - var(--header-bottom));
   }
   .hero-content { width: 100%; }
   .hero .actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero .actions .button { width: 100%; }
-  .badge { position: relative; inset: auto; width: min(280px, 100%); margin-top: 18px; }
+  .badge { display: none; }
   .brands { padding-block: 35px; --ticker-duration: 24s; }
   .brands ul { flex-wrap: wrap; justify-content: center; gap: 12px 20px; mask-image: none; font-size: 19px; }
   .about, .work, .stack, .contact { padding-block: 60px; }
