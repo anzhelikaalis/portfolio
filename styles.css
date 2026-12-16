@@ -50,8 +50,10 @@ a:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
 nav, .header-options, .language, .actions { display: flex; align-items: center; }
 nav { gap: clamp(14px, 2.2222vw, 32px); font: 400 16px var(--heading); color: #fff; }
 nav a { display: grid; align-items: center; min-height: 44px; }
-nav a:hover { color: var(--purple); }
-#site-navigation a[aria-current="location"] { color: var(--purple); }
+#site-navigation a:is(:focus-visible, [aria-current="location"]) { color: var(--purple); }
+@media (hover: hover) {
+  #site-navigation a:hover { color: var(--purple); }
+}
 @media (min-width: 651px) {
   #site-navigation { position: relative; align-self: stretch; }
   #site-navigation::after {
@@ -83,7 +85,6 @@ nav a:hover { color: var(--purple); }
   @media (hover: hover) {
     #site-navigation a { transition: color 220ms ease; }
     #site-navigation:has(a:hover) a:not(:hover, :focus-visible, [aria-current]) { color: #a69ab3; }
-    #site-navigation a:hover:not([aria-current]) { color: #fff; }
     #site-navigation a:hover .nav-roll-faces { transform: translateY(-50%); }
   }
 }
