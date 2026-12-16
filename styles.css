@@ -377,8 +377,6 @@ nav a:hover { color: var(--purple); }
 .contact { display: flex; flex-direction: column; justify-content: center; min-height: 600px; padding: 100px 24px; text-align: center; overflow: hidden; }
 .contact h2 { position: relative; isolation: isolate; margin-bottom: 48px; color: #d8cedd; text-transform: uppercase; font: 900 clamp(34px, 3.34vw, 48px)/.82 var(--heading); }
 .contact-highlight { display: inline-block; margin-top: 12px; font-weight: 600; position: relative; isolation: isolate; }
-.contact-highlight::before { content: ""; position: absolute; z-index: -1; inset: 62% -2px -8px; transform: rotate(-1.1deg); }
-.contact-highlight::before { border-radius: 10px; background: rgb(194 134 255 / 14%); }
 .contact .actions { gap: 16px; }
 .contact .button {
   --button-fill: rgb(255 255 255 / 10%);
