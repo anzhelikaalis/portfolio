@@ -95,6 +95,9 @@ nav a { display: grid; align-items: center; min-height: 44px; }
 .language { width: 102px; overflow: hidden; font: 600 10px var(--ui); }
 .language button { flex: 1; align-self: stretch; padding: 0; border: 0; background: #1c1d20; color: #869081; font: inherit; cursor: pointer; }
 .language button[aria-pressed="true"] { background: #362f3c; color: #fff; }
+@media (hover: hover) {
+  .language button:hover { color: #fff; }
+}
 .language button:focus-visible { outline: 2px solid var(--purple); outline-offset: -3px; }
 .menu-toggle { display: none; }
 
