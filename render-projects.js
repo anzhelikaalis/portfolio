@@ -6,8 +6,10 @@ let enlargedProjectImage = projectImageDialog.querySelector('img');
 const projectImageNavigation = projectImageDialog.querySelector('.project-image-navigation');
 let openedProjectImages = [];
 let openedProjectImageIndex = 0;
+let projectImageRequest = 0;
 
-function showProjectImage(index) {
+async function showProjectImage(index, animate = false) {
+  const request = ++projectImageRequest;
   openedProjectImageIndex = index;
   const { thumbnail, src } = openedProjectImages[index];
   const preview = new Image();
@@ -15,24 +17,35 @@ function showProjectImage(index) {
   preview.alt = document.documentElement.lang === 'ru'
     ? `Изображение проекта ${index + 1} из ${openedProjectImages.length}`
     : `Project image ${index + 1} of ${openedProjectImages.length}`;
+  if (animate) {
+    try {
+      await preview.decode();
+    } catch {
+      // The full-size image may still load if its thumbnail fails.
+    }
+    if (!projectImageDialog.open || request !== projectImageRequest) return;
+  }
   enlargedProjectImage.replaceWith(preview);
   enlargedProjectImage = preview;
+  if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    preview.animate?.([{ opacity: .45 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+  }
 
   if (src === thumbnail) return;
   const fullImage = new Image();
-  fullImage.alt = preview.alt;
-  fullImage.addEventListener('load', () => {
-    if (!projectImageDialog.open || enlargedProjectImage !== preview) return;
-    preview.replaceWith(fullImage);
-    enlargedProjectImage = fullImage;
-  }, { once: true });
   fullImage.src = src;
+  try {
+    await fullImage.decode();
+  } catch {
+    return;
+  }
+  if (projectImageDialog.open && request === projectImageRequest) preview.src = src;
 }
 
 function stepProjectImage(step) {
   const count = openedProjectImages.length;
   if (count < 2) return;
-  showProjectImage((openedProjectImageIndex + step + count) % count);
+  showProjectImage((openedProjectImageIndex + step + count) % count, true);
 }
 
 projectImageNavigation.addEventListener('click', event => {
@@ -43,7 +56,9 @@ projectImageNavigation.addEventListener('click', event => {
 projectImageDialog.addEventListener('keydown', event => {
   if (openedProjectImages.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
-  stepProjectImage(event.key === 'ArrowLeft' ? -1 : 1);
+  const step = event.key === 'ArrowLeft' ? -1 : 1;
+  projectImageNavigation.querySelector(`[data-image-step="${step}"]`).focus({ preventScroll: true });
+  stepProjectImage(step);
 });
 
 projectImageDialog.addEventListener('click', event => {

@@ -34,9 +34,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@300;400;500;600;700&family=Pinyon+Script&amp;family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=project-inner-zoom">
+  <link rel="stylesheet" href="./styles.css?v=gallery-smooth-navigation">
   <script defer src="projects.js?v=project-image-full"></script>
-  <script defer src="render-projects.js?v=project-image-selection"></script>
+  <script defer src="render-projects.js?v=gallery-smooth-navigation"></script>
   <script defer src="language.js?v=hero-once"></script>
   <script defer src="menu.js"></script>
   <script defer src="section-nav.js?v=section-underline"></script>
@@ -198,10 +198,10 @@
     </section>
   </main>
   <dialog class="project-image-dialog" aria-label="Project image" data-ru-label="Изображение проекта">
-    <div class="project-image-frame">
+    <div class="project-image-frame" tabindex="-1" autofocus>
       <img alt="">
       <form method="dialog">
-        <button type="submit" class="button" aria-label="Close image" data-ru-label="Закрыть изображение" autofocus>
+        <button type="submit" class="button" aria-label="Close image" data-ru-label="Закрыть изображение">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
       </form>
