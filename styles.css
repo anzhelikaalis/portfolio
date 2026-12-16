@@ -147,12 +147,21 @@ nav a:hover { color: var(--purple); }
 }
 .badge {
   width: clamp(260px, 38.9583%, 561px);
-  aspect-ratio: 561 / 664;
   left: calc(50% + min(7.5694%, 109px));
-  top: var(--header-bottom);
-  overflow: hidden;
+  top: 0;
 }
-.badge img { display: block; width: 100%; height: auto; transform: translateY(-5.14%); }
+.badge img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .badge img { animation: badge-enter 2s linear; }
+  @keyframes badge-enter {
+    0% { transform: translate(1.25%, -86%) rotate(-1.5deg); animation-timing-function: cubic-bezier(.49, .09, .74, 1); }
+    28% { transform: translate(-3.73%, .72%) rotate(4.5deg); animation-timing-function: ease-in-out; }
+    41% { transform: translate(2.33%, -.38%) rotate(-2.8deg); animation-timing-function: ease-in-out; }
+    53.5% { transform: translate(-1.12%, .09%) rotate(1.35deg); animation-timing-function: ease-in-out; }
+    64% { transform: translate(.46%, .01%) rotate(-.55deg); animation-timing-function: ease-out; }
+    74%, 100% { transform: none; }
+  }
+}
 .brands { padding: 57px 0 54px; overflow: hidden; border-bottom: 1px solid #353138; text-align: center; }
 .brands h2 { margin: 0 16px 30px; color: var(--muted); font: 400 16px/17px var(--heading); letter-spacing: .02em; text-transform: uppercase; }
 .brands ul {
