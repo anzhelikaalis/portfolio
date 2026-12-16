@@ -86,20 +86,26 @@ for (const project of projects) {
   projectList.append(card);
 }
 
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if ('IntersectionObserver' in window && Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const projectEntrance = new IntersectionObserver((entries, observer) => {
     let delay = 0;
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
 
       observer.unobserve(target);
-      target.animate?.([
-        { opacity: 0, transform: 'translateY(18px)' },
-        { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 580, delay, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
-      delay += 140;
-    }
-  });
+      target.removeAttribute('data-awaiting-entrance');
+      if (target.matches(':focus-within')) continue;
 
-  for (const card of projectList.children) projectEntrance.observe(card);
+      target.animate([
+        { opacity: 0, transform: 'translateY(32px)' },
+        { opacity: 1, transform: 'translateY(0)' },
+      ], { duration: 680, delay, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+      delay += 170;
+    }
+  }, { rootMargin: '0px 0px -48px 0px', threshold: .12 });
+
+  for (const card of projectList.children) {
+    card.setAttribute('data-awaiting-entrance', '');
+    projectEntrance.observe(card);
+  }
 }

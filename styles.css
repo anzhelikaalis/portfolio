@@ -301,6 +301,9 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   letter-spacing: 0;
 }
 .projects { display: grid; gap: 32px; margin-top: 52px; }
+@media (prefers-reduced-motion: no-preference) {
+  .project[data-awaiting-entrance]:not(:focus-within) { opacity: 0; }
+}
 .project {
   position: relative;
   isolation: isolate;
