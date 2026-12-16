@@ -12,7 +12,7 @@
     frame = undefined;
 
     const root = document.documentElement;
-    const activationLine = parseFloat(getComputedStyle(root).scrollPaddingTop) + 1;
+    const activationLine = parseFloat(getComputedStyle(root).scrollPaddingTop) + 24;
     const scrollLimit = root.scrollHeight - root.clientHeight;
     const atBottom = scrollLimit > 0 && window.scrollY >= scrollLimit - 2;
     const current = atBottom ? sections.at(-1) : sections.findLast(

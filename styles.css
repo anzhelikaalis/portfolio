@@ -57,10 +57,10 @@ nav a:hover { color: var(--purple); }
   #site-navigation::after {
     content: "";
     position: absolute;
-    bottom: 0;
+    top: calc(50% + 17px);
     left: 0;
     width: var(--section-indicator-width, 0px);
-    height: 2px;
+    height: 3px;
     border-radius: 2px;
     background: var(--purple);
     opacity: 0;
