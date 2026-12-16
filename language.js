@@ -67,7 +67,7 @@ function setLanguage(language) {
     }
   }
 
-  for (const link of document.querySelectorAll('#site-navigation a')) {
+  for (const link of document.querySelectorAll('#site-navigation a[href^="#"]')) {
     const label = link.textContent;
     const word = document.createElement('span');
     word.className = 'nav-roll';

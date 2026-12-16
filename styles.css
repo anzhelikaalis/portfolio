@@ -99,6 +99,7 @@ nav a { display: grid; align-items: center; min-height: 44px; }
 }
 .language button:focus-visible { outline: 2px solid var(--purple); outline-offset: -3px; }
 .menu-toggle { display: none; }
+.mobile-menu-actions { display: none; }
 
 .hero {
   position: relative;
@@ -522,15 +523,37 @@ nav a { display: grid; align-items: center; min-height: 44px; }
     position: absolute;
     inset: calc(100% + 8px) 0 auto;
     display: none;
-    padding: 8px;
-    gap: 4px;
+    max-height: calc(100dvh - var(--header-bottom) - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+    gap: 12px;
     border: 1px solid #353138;
     border-radius: 16px;
-    background: #15101a;
-    font-size: 14px;
+    background: #120e17;
+    font-size: 16px;
   }
   .site-header[data-menu-open] nav { display: grid; }
-  .header-inner nav a { display: block; min-height: 44px; padding: 10px 12px; }
+  .header-inner nav > a { display: flex; min-height: 44px; }
+  .mobile-menu-actions { display: grid; gap: 12px; }
+  .mobile-menu-linkedin { display: flex; gap: 8px; }
+  .mobile-menu-linkedin span {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    background: #fff;
+    color: #120e17;
+    font: 700 14px var(--ui);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header[data-menu-open] nav { animation: mobile-menu-open 220ms ease-out; }
+    @keyframes mobile-menu-open {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
   #site-navigation a[aria-current="location"] .nav-roll {
     border-bottom: 2px solid currentColor;
   }

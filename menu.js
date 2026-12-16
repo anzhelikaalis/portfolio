@@ -11,7 +11,7 @@ function setMenuOpen(open) {
 menuToggle.addEventListener('click', () => {
   const opening = !siteHeader.hasAttribute('data-menu-open');
   setMenuOpen(opening);
-  if (opening) siteNavigation.querySelector('a').focus();
+  if (opening) siteNavigation.querySelector('a').focus({ preventScroll: true });
 });
 
 siteNavigation.addEventListener('click', event => {
