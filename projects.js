@@ -16,6 +16,11 @@ const projects = [
       'assets/slotokong-gallery-jackpot.png?v=original',
       'assets/slotokong-gallery-game.png?v=original',
     ],
+    fullSizeTiles: [
+      'assets/slotokong-gallery-lobby-full.png',
+      'assets/slotokong-gallery-jackpot-full.png',
+      'assets/slotokong-gallery-game-full.png',
+    ],
     buttons: [
       { label: 'View Case Study', labelRu: 'Смотреть кейс', url: '', primary: true },
       { label: 'View on Behance', labelRu: 'Смотреть на Behance', url: 'https://www.behance.net/gallery/233150077/Slotokong-Casino-Gambling-Design', arrow: true },

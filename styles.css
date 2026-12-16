@@ -336,9 +336,9 @@ nav a { display: grid; align-items: center; min-height: 44px; }
 .project-tiles > * { aspect-ratio: 1.4; background: #ffffff30; border-radius: 10px; overflow: hidden; }
 .project-tiles button { min-width: 0; padding: 0; border: 0; cursor: zoom-in; }
 .project-tiles button:focus-visible { outline: 2px solid var(--interaction-accent); outline-offset: 3px; }
-.project-image-dialog { max-width: calc(100vw - 32px); padding: 0; border: 0; border-radius: 12px; background: #080808; }
+.project-image-dialog { max-width: calc(100vw - 32px); padding: 0; border: 0; border-radius: 24px; background: transparent; overflow: hidden; }
 .project-image-dialog::backdrop { background: rgb(0 0 0 / 82%); }
-.project-image-dialog img { display: block; max-width: 100%; max-height: 85dvh; object-fit: contain; }
+.project-image-dialog img { display: block; max-width: 100%; max-height: 85dvh; border-radius: 24px; object-fit: contain; }
 .project-image-dialog form { position: absolute; top: 8px; right: 8px; }
 .project-image-dialog .button { width: 44px; min-height: 44px; padding: 0; background: #15101a; font-size: 24px; cursor: pointer; }
 .project-tiles:empty, .project-actions:empty { display: none; }

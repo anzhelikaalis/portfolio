@@ -71,7 +71,7 @@ for (const project of projects) {
       tile.dataset.ruLabel = `Увеличить изображение проекта ${index + 1}`;
       tile.append(projectImage(src));
       tile.addEventListener('click', () => {
-        enlargedProjectImage.src = src;
+        enlargedProjectImage.src = project.fullSizeTiles?.[index] || src;
         enlargedProjectImage.alt = tile.getAttribute('aria-label');
         projectImageDialog.showModal();
       });
