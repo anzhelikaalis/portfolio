@@ -1,4 +1,5 @@
 :root {
+  --interaction-accent: #CC81FF;
   color-scheme: dark;
   --background: #080808;
   --text: #fcfcfc;
@@ -50,10 +51,9 @@ a:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
 nav, .header-options, .language, .actions { display: flex; align-items: center; }
 nav { gap: clamp(14px, 2.2222vw, 32px); font: 400 16px var(--heading); color: #fff; }
 nav a { display: grid; align-items: center; min-height: 44px; }
-#site-navigation { --nav-accent: #CC81FF; }
-#site-navigation a:is(:focus-visible, [aria-current="location"]) { color: var(--nav-accent); }
+#site-navigation a:is(:focus-visible, [aria-current="location"]) { color: var(--interaction-accent); }
 @media (hover: hover) {
-  #site-navigation a:hover { color: var(--nav-accent); }
+  #site-navigation a:hover { color: var(--interaction-accent); }
 }
 @media (min-width: 651px) {
   #site-navigation { position: relative; align-self: stretch; }
@@ -65,7 +65,7 @@ nav a { display: grid; align-items: center; min-height: 44px; }
     width: var(--section-indicator-width, 0px);
     height: 3px;
     border-radius: 2px;
-    background: var(--nav-accent);
+    background: var(--interaction-accent);
     opacity: 0;
     pointer-events: none;
     transform: translateX(var(--section-indicator-offset, 0px));
@@ -161,14 +161,14 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   border-color: #a631ff;
 }
 .button:focus-visible { border-color: #c46dff; outline: 2px solid #c690fd; outline-offset: 3px; }
-.button:not(.button-primary):focus-visible { color: #c690fd; }
+.button:not(.button-primary):focus-visible { color: var(--interaction-accent); }
 .button-primary:focus-visible { background: var(--primary-highlight); border-color: #b452ff; }
 @media (hover: hover) {
   .button:where(:not([aria-disabled="true"], :disabled)):hover { border-color: #c46dff; }
-  .button:where(:not(.button-primary, [aria-disabled="true"], :disabled)):hover { color: #c690fd; }
+  .button:where(:not([aria-disabled="true"], :disabled)):hover { color: var(--interaction-accent); }
   .button-primary:where(:not([aria-disabled="true"], :disabled)):hover { background: var(--primary-highlight); border-color: #b452ff; }
 }
-.button:where(:not(.button-primary, [aria-disabled="true"], :disabled)):active { color: #c690fd; }
+.button:where(:not(.button-primary, [aria-disabled="true"], :disabled)):active { color: var(--interaction-accent); }
 .button:where(:not([aria-disabled="true"], :disabled)):active { background: rgb(255 255 255 / 20%); border-color: #c46dff; }
 .button-primary:where(:not([aria-disabled="true"], :disabled)):active { background: var(--primary-fill); border-color: #a631ff; opacity: .75; }
 .button:is([aria-disabled="true"], :disabled) { opacity: .42; cursor: default; }
@@ -368,7 +368,7 @@ nav a { display: grid; align-items: center; min-height: 44px; }
 .category-icon { display: block; flex: 0 0 20px; }
 @media (hover: hover) {
   .categories .button:where(:not(:disabled)):hover {
-    color: #cc81ff;
+    color: var(--interaction-accent);
     border-color: #c46dff;
   }
 }
