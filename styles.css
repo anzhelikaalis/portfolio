@@ -566,6 +566,9 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   .about { padding-inline: 16px; text-align: left; }
   .about p { font-size: 28px; line-height: 38px; }
   .section-heading br { display: none; }
+  .stack .section-heading { padding-inline: 16px; }
+  .stack .section-heading h2 { margin-bottom: 12px; font-size: 40px; line-height: 44px; }
+  .stack .section-heading p { font-size: 16px; line-height: 30px; }
   .projects { width: calc(100% - 32px); }
   .project { grid-template-columns: minmax(0, 1fr); padding: 0; min-height: 0; gap: 0; }
   .project::before { inset: 0; }
