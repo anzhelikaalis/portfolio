@@ -363,9 +363,18 @@ nav a { display: grid; align-items: center; min-height: 44px; }
 }
 .categories .button:disabled { cursor: default; }
 .categories .button:is(:focus-visible, :active) { color: #fff; }
-.categories .button-primary { background: var(--primary-fill); }
+.categories .button-primary { background: var(--primary-fill); color: #fff; }
 .categories .button:where(:not(:disabled)):active { background: var(--primary-fill); opacity: 1; }
-.category-icon { display: block; flex: 0 0 20px; }
+#tools-tab-design { --category-icon: url("assets/technology/tab-design.png"); }
+#tools-tab-ai { --category-icon: url("assets/technology/tab-ai.png"); }
+#tools-tab-analytics { --category-icon: url("assets/technology/tab-analytics.png"); }
+#tools-tab-management { --category-icon: url("assets/technology/tab-management.png"); }
+.category-icon {
+  flex: 0 0 20px;
+  height: 20px;
+  background: currentColor;
+  mask: var(--category-icon) center / contain no-repeat;
+}
 @media (hover: hover) {
   .categories .button:where(:not(:disabled)):hover {
     border-color: #c46dff;

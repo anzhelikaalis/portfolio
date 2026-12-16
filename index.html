@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Onest:wght@300;400;500;600;700&family=Pinyon+Script&amp;family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=primary-hover-white">
+  <link rel="stylesheet" href="./styles.css?v=category-icon-color">
   <script defer src="projects.js?v=project-links"></script>
   <script defer src="render-projects.js?v=external-tabs"></script>
   <script defer src="language.js?v=nav-roll"></script>
@@ -131,10 +131,10 @@
       </header>
       <div class="container stack-content">
         <div class="categories" role="tablist" aria-label="Tool categories" data-ru-label="Категории инструментов">
-          <button type="button" class="button button-primary" role="tab" id="tools-tab-design" aria-selected="true" aria-controls="tools-panel-design"><img class="category-icon" src="assets/technology/tab-design.png" width="20" height="20" alt=""><span data-ru="Дизайн">Design Tools</span></button>
-          <button type="button" class="button" role="tab" id="tools-tab-ai" aria-selected="false" aria-controls="tools-panel-ai" tabindex="-1"><img class="category-icon" src="assets/technology/tab-ai.png" width="20" height="20" alt=""><span data-ru="ИИ">AI</span></button>
-          <button type="button" class="button" role="tab" id="tools-tab-analytics" aria-selected="false" aria-controls="tools-panel-analytics" tabindex="-1"><img class="category-icon" src="assets/technology/tab-analytics.png" width="20" height="20" alt=""><span data-ru="Аналитика">Analytics Tools</span></button>
-          <button type="button" class="button" role="tab" id="tools-tab-management" aria-selected="false" aria-controls="tools-panel-management" tabindex="-1"><img class="category-icon" src="assets/technology/tab-management.png" width="20" height="20" alt=""><span data-ru="Управление проектами">Project Management</span></button>
+          <button type="button" class="button button-primary" role="tab" id="tools-tab-design" aria-selected="true" aria-controls="tools-panel-design"><span class="category-icon" aria-hidden="true"></span><span data-ru="Дизайн">Design Tools</span></button>
+          <button type="button" class="button" role="tab" id="tools-tab-ai" aria-selected="false" aria-controls="tools-panel-ai" tabindex="-1"><span class="category-icon" aria-hidden="true"></span><span data-ru="ИИ">AI</span></button>
+          <button type="button" class="button" role="tab" id="tools-tab-analytics" aria-selected="false" aria-controls="tools-panel-analytics" tabindex="-1"><span class="category-icon" aria-hidden="true"></span><span data-ru="Аналитика">Analytics Tools</span></button>
+          <button type="button" class="button" role="tab" id="tools-tab-management" aria-selected="false" aria-controls="tools-panel-management" tabindex="-1"><span class="category-icon" aria-hidden="true"></span><span data-ru="Управление проектами">Project Management</span></button>
         </div>
         <div class="tools-panel" id="tools-panel-design" role="tabpanel" aria-labelledby="tools-tab-design" tabindex="0">
           <ul class="tools">
