@@ -151,9 +151,14 @@ nav a:hover { color: var(--purple); }
   aspect-ratio: 486 / 648;
   left: 66.25%;
   top: 0;
-  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
 }
-.badge img { display: block; width: 100%; height: auto; }
+.badge:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; }
+.badge img { display: block; width: 100%; height: auto; transform-origin: 42% top; }
 @media (prefers-reduced-motion: no-preference) {
   .badge { animation: badge-enter 2s linear; }
   @keyframes badge-enter {
