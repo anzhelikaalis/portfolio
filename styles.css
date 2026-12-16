@@ -549,7 +549,9 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   .brands ul { flex-wrap: wrap; justify-content: center; gap: 12px 20px; mask-image: none; font-size: 19px; }
   .about, .work, .stack, .contact { padding-block: 60px; }
   .about, .contact { min-height: 0; }
-  .about br, .section-heading br { display: none; }
+  .about { padding-inline: 16px; text-align: left; }
+  .about p { font-size: 28px; line-height: 38px; }
+  .section-heading br { display: none; }
   .project { grid-template-columns: minmax(0, 1fr); padding: clamp(14px, 4vw, 22px); min-height: 0; gap: 22px; }
   .project::before { inset: 0; }
   .project-actions { gap: 8px; }
