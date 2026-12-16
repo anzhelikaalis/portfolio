@@ -413,6 +413,7 @@ nav a { display: grid; align-items: center; min-height: 44px; }
 .contact h2 { position: relative; isolation: isolate; margin-bottom: 48px; color: #d8cedd; text-transform: uppercase; font: 900 clamp(34px, 3.34vw, 48px)/.82 var(--heading); }
 .contact-highlight { display: inline-block; margin-top: 12px; font-weight: 600; position: relative; isolation: isolate; }
 .contact .actions { gap: 16px; }
+.contact .button:where(:not(:hover, :focus-visible, :active)) { color: #fff; }
 .contact .button {
   --button-fill: rgb(255 255 255 / 10%);
   height: 46px;
