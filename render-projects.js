@@ -1,6 +1,12 @@
 const projectList = document.querySelector('#project-list');
 const projectTemplate = document.querySelector('#project-card');
 const projectArrow = document.querySelector('#project-link-arrow').content.firstElementChild;
+const projectImageDialog = document.querySelector('.project-image-dialog');
+const enlargedProjectImage = projectImageDialog.querySelector('img');
+
+projectImageDialog.addEventListener('click', event => {
+  if (event.target === projectImageDialog) projectImageDialog.close();
+});
 
 function projectImage(src, alt = '') {
   const img = document.createElement('img');
@@ -57,9 +63,21 @@ for (const project of projects) {
   }
 
   const tiles = card.querySelector('.project-tiles');
-  for (const src of project.tiles || []) {
-    const tile = document.createElement('span');
-    if (src) tile.append(projectImage(src));
+  for (const [index, src] of (project.tiles || []).entries()) {
+    const tile = document.createElement(src ? 'button' : 'span');
+    if (src) {
+      tile.type = 'button';
+      tile.setAttribute('aria-label', `Enlarge project image ${index + 1}`);
+      tile.dataset.ruLabel = `Увеличить изображение проекта ${index + 1}`;
+      tile.append(projectImage(src));
+      tile.addEventListener('click', () => {
+        enlargedProjectImage.src = src;
+        enlargedProjectImage.alt = tile.getAttribute('aria-label');
+        projectImageDialog.showModal();
+      });
+    } else {
+      tile.setAttribute('aria-hidden', 'true');
+    }
     tiles.append(tile);
   }
 
