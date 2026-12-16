@@ -146,12 +146,20 @@ nav a:hover { color: var(--purple); }
   object-fit: fill;
 }
 .badge {
-  width: clamp(260px, 38.9583%, 561px);
-  left: calc(50% + min(7.5694%, 109px));
+  width: min(33.75%, 486px);
+  aspect-ratio: 486 / 648;
+  left: 66.25%;
   top: 0;
+  overflow: hidden;
+}
+.badge-art {
+  position: absolute;
+  width: 119.9%;
+  left: -27.72%;
+  top: -11.69%;
 }
 .badge img { display: block; width: 100%; height: auto; margin-top: 9.27%; }
-.badge::after {
+.badge-art::after {
   content: "";
   position: absolute;
   inset: 0;
