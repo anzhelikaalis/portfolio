@@ -405,18 +405,19 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   appearance: none;
   display: block;
   flex: 0 0 auto;
-  min-width: max-content;
+  width: max-content;
   padding: 0;
   cursor: pointer;
   white-space: nowrap;
 }
 .category-label {
-  display: flex;
+  display: grid;
+  grid-template-columns: 12px 20px max-content 12px;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
+  padding-block: 12px;
 }
+.category-label::before, .category-label::after { content: ""; }
+.category-label > [data-ru] { margin-inline-start: 8px; }
 .categories .button:disabled { cursor: default; }
 .categories .button:is(:focus-visible, :active) { color: #fff; }
 .categories [role="tab"] { -webkit-text-fill-color: currentColor; }
