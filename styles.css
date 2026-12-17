@@ -408,6 +408,7 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   cursor: pointer;
   white-space: nowrap;
 }
+.category-label { display: contents; }
 .categories .button:disabled { cursor: default; }
 .categories .button:is(:focus-visible, :active) { color: #fff; }
 .categories [role="tab"] { -webkit-text-fill-color: currentColor; }
@@ -595,7 +596,14 @@ nav a { display: grid; align-items: center; min-height: 44px; }
     padding-block: 4px 8px;
     scrollbar-width: thin;
   }
-  .categories .button { flex: 0 0 auto; padding: 12px; }
+  .categories .button { display: block; flex: 0 0 auto; min-width: max-content; padding: 0; }
+  .category-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+    padding: 12px;
+  }
   .tools { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
   .tools li {
     display: flex;
