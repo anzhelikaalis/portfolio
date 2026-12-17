@@ -7,6 +7,18 @@
   <meta name="theme-color" content="#080808">
   <title>Anzhelika Melnikava | Product Designer</title>
   <script>
+    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+    if (navigationType === 'reload') {
+      history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      window.addEventListener('pageshow', () => {
+        requestAnimationFrame(() => {
+          window.scrollTo(0, 0);
+          history.scrollRestoration = 'auto';
+        });
+      }, { once: true });
+    }
+
     const languageStorageKey = 'portfolio-language';
     const initialLanguage = (() => {
       try {
