@@ -643,7 +643,8 @@ nav a { display: grid; align-items: center; min-height: 44px; }
     overflow: hidden;
     clip-path: inset(50%);
   }
-  #tools-panel-design li:is(:nth-child(3), :nth-child(11)) img { max-width: 68px; }
+  #tools-panel-design li:is(:nth-child(3), :nth-child(11)) > span:first-child { width: 68px; max-width: 100%; }
+  #tools-panel-design li:is(:nth-child(3), :nth-child(11)) img { max-width: 100%; }
   .contact { min-height: 525px; padding-inline: 16px; }
   .contact h2 { margin-bottom: 48px; font-size: clamp(24px, 9.07vw, 34px); line-height: .96; }
   .contact h2::before {
