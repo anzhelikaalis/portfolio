@@ -480,17 +480,18 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   .project { gap: 18px; }
   .project-content p { font-size: 14px; }
 }
-@media (max-width: 760px) {
+@media (max-width: 950px) {
+  .hero-greeting { font-size: 36px; }
   .hero-role { display: grid; align-items: center; min-height: 50px; font-size: 26px; }
   .hero-name:lang(en) { font-size: min(90px, calc((100vw - 32px) / 3.81)); white-space: nowrap; }
   .hero p { font-size: 18px; line-height: 28.5px; }
-  .hero .actions { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .hero .actions .button { width: 100%; }
 }
-@media (650px < width <= 760px) {
-  .hero { padding-inline: 16px; }
+@media (650px < width <= 950px) {
+  .hero { padding-top: calc(var(--header-bottom) + 80px); padding-inline: 16px; }
   .hero-content { width: min(56vw, 430px); }
   .badge { left: 60%; width: 43%; }
+  .hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero .actions .button { width: 100%; min-width: 0; padding-inline: 8px; }
 }
 @media (max-width: 650px) {
   :root { --header-height: 64px; }
@@ -568,6 +569,8 @@ nav a { display: grid; align-items: center; min-height: 44px; }
     background-size: 100% calc(100% - var(--header-bottom));
   }
   .hero-content { width: 100%; }
+  .hero .actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero .actions .button { width: 100%; }
   .badge { display: none; }
   .brands { padding-block: 35px; --ticker-duration: 24s; }
   .brands ul { flex-wrap: wrap; justify-content: center; gap: 12px 20px; mask-image: none; font-size: 19px; }
