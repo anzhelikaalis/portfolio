@@ -616,12 +616,11 @@ nav a { display: grid; align-items: center; min-height: 44px; }
     padding-block: 4px 8px;
     scrollbar-width: thin;
   }
-  .tools { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .tools li {
     display: flex;
     align-items: center;
     justify-content: center;
-    grid-column: span 3;
     gap: 8px;
     width: auto;
     min-height: 48px;
@@ -633,9 +632,9 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   .tools li > span:first-child { flex: 0 0 auto; width: auto; max-width: 44px; height: 30px; }
   .tools img { max-width: 44px; max-height: 28px; }
   .tool-name { padding: 0; overflow-wrap: anywhere; }
-  #tools-panel-design li:nth-child(-n+2) { order: -3; }
-  #tools-panel-design li:nth-child(4), #tools-panel-design li:nth-child(5) { order: -2; grid-column: span 2; }
-  #tools-panel-design li:nth-child(3) { order: -1; grid-column: span 2; }
+  .tools-panel:not(#tools-panel-design) .tools > li:last-child:nth-child(odd),
+  #tools-panel-design .tools:has(> li:last-child:nth-child(odd)) > li:nth-child(3) { grid-column: 1 / -1; }
+  #tools-panel-design .tools > li:nth-child(3) { order: 1; }
   #tools-panel-design li:is(:nth-child(3), :nth-child(11)) .tool-name {
     position: absolute;
     width: 1px;
