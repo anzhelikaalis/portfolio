@@ -487,7 +487,8 @@ nav a { display: grid; align-items: center; min-height: 44px; }
   .hero p { font-size: 18px; line-height: 28.5px; }
 }
 @media (650px < width <= 950px) {
-  .about { min-height: 0; }
+  .brands, .about, .work, .stack, .contact { padding-block: 60px; }
+  .about, .contact { min-height: 0; }
   .hero { padding-top: calc(var(--header-bottom) + 80px); padding-inline: 16px; }
   .hero-content { width: min(56vw, 430px); }
   .badge { left: 60%; width: 43%; }
