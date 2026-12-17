@@ -622,7 +622,7 @@ nav a { display: grid; align-items: center; min-height: 44px; }
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     width: auto;
     min-height: 48px;
     aspect-ratio: auto;
